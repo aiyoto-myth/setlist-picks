@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setlist Picks: your song list, as a menu your couple ticks</title>
+<meta name="description" content="Free tool for wedding bands, string quartets, harpists and pianists. Paste your song list once, send each couple a link, they tick must play / if there's time / don't play and pick a song for each moment. Their reply opens as the night's setlist. No sign-up, no app for the couple.">
+<link rel="canonical" href="https://samsbench.com/setlist-picks/">
+<meta property="og:title" content="Setlist Picks: your song list, as a menu your couple ticks">
+<meta property="og:description" content="Paste your repertoire once. Each couple gets a link, ticks must play / if there's time / don't play, picks the first-dance song, and sends it back as your setlist for the night. Free, no sign-up.">
+<meta property="og:url" content="https://samsbench.com/setlist-picks/">
+<meta property="og:image" content="https://samsbench.com/setlist-picks/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f1a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4eee3; --card:#fffaf1; --ink:#1d1a24; --ink2:#3a3445; --line:#d9cdb8; --line2:#bfae90;
+  --night:#1f1a2e; --night2:#2c2540; --cream:#f7efe0;
+  --must:#9a6400; --mustBg:#fbe7b8; --maybe:#2f6b5a; --maybeBg:#d7ece3; --dont:#962330; --dontBg:#f7d9dc;
+  --accent:#5b3fa0; --accent2:#45307c; --focus:#1d4ed8; --ok:#2f6b3a; --okBg:#e1efdf; --warn:#9f1d0b; --warnBg:#fde0d2;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
+a{color:var(--accent2)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:32px;margin:0 0 8px}
+h3{font-size:22px}
+p{margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;border:1.5px solid var(--line2);border-radius:9px;background:#fff;padding:9px 11px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{font-weight:800;font-size:15px;display:block;margin-bottom:4px}
+.in{max-width:1080px;margin:0 auto;padding:0 16px}
+main{max-width:1080px;margin:0 auto;padding:8px 16px 40px}
+section{margin-top:34px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.row .f{flex:1 1 220px;min-width:0}
+.row .f.sm{flex:0 1 180px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:#efe6f7}
+.btn.small{min-height:36px;padding:6px 12px;font-size:15px}
+.btn.pro::after{content:"PRO";font-size:11px;font-weight:800;background:var(--mustBg);color:var(--must);border-radius:4px;padding:1px 5px;margin-left:4px}
+.x{border:0;background:none;color:var(--ink2);font-size:22px;line-height:1;width:40px;height:40px;border-radius:8px;cursor:pointer;flex:none}
+.x:hover{background:#eadfcb}
+.note{border-radius:10px;padding:10px 12px;margin:0 0 12px;background:#efe6f7;border:1.5px solid #cdbbe8}
+.note.warn{background:var(--warnBg);border-color:#efb7a0}
+.note.ok{background:var(--okBg);border-color:#b5d6b1}
+.err{color:var(--warn);font-weight:800}
+/* top */
+.top{background:var(--night);color:var(--cream);padding:30px 0 34px}
+.top .in{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.top h1{font-size:64px;color:#fff}
+.top h1 i{font-style:normal;color:#f2c35b}
+.top p{font-size:19px;max-width:600px;color:var(--cream);margin-top:12px}
+.steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-weight:600;color:#fff}
+.steps li b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#f2c35b;color:var(--night);align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+.card{background:var(--cream);color:var(--ink);border-radius:6px;padding:18px 18px 14px;box-shadow:6px 6px 0 #f2c35b;transform:rotate(-1.5deg);font-size:15px}
+.card h3{font-size:20px;text-align:center;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.card .l{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted var(--line2)}
+.card .l:last-child{border:0}
+/* picks */
+.st{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.st.must{background:var(--mustBg);color:var(--must)}
+.st.maybe{background:var(--maybeBg);color:var(--maybe)}
+.st.dont{background:var(--dontBg);color:var(--dont)}
+/* musician editor */
+.ed{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+#songText{min-height:320px;font-size:15px;line-height:1.45}
+.parsed{max-height:360px;overflow:auto;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.parsed table{border-collapse:collapse;width:100%;font-size:15px}
+.parsed td,.parsed th{padding:5px 9px;border-bottom:1px solid #eee3cf;text-align:left;vertical-align:top}
+.parsed th{position:sticky;top:0;background:#f3ead9;font-size:13px}
+.parsed tr.sec td{background:#f7f0e2;font-weight:800;font-family:Fraunces,Georgia,serif}
+.count{font-weight:800;font-size:18px;margin:8px 0}
+.moms{display:grid;gap:8px}
+.moms .m{display:flex;gap:6px;align-items:center}
+.sendbox{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.wed{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.wed:first-child{border-top:0}
+.wed .who{font-weight:800}
+.menus{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.menus button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+/* couple view */
+#coupleView .hero{background:var(--night);color:var(--cream);padding:26px 0 22px}
+#coupleView .hero h1{font-size:48px;color:#fff}
+#coupleView .hero p{max-width:680px;font-size:18px;margin-top:10px;white-space:pre-line}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1.5px solid var(--line);box-shadow:0 4px 12px rgba(30,20,40,.08)}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px}
+.bar .cts{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 260px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.filters input{flex:1 1 220px;width:auto}
+.filters select{flex:0 1 220px;width:auto}
+.chip{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:5px 12px;min-height:36px;font-weight:600;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.songs{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.songs h3{font-size:20px;background:#f3ead9;padding:8px 14px;border-top:1.5px solid var(--line)}
+.songs h3:first-child{border-top:0}
+.song{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid #eee3cf}
+.song .t{font-weight:800}
+.song .a{font-size:15px;color:var(--ink2)}
+.song .t a{font-weight:600;font-size:14px;margin-left:6px}
+.song.must{background:#fff6de}.song.maybe{background:#eef7f2}.song.dont{background:#fcecee}
+.song.dont .t{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--dont)}
+.tri{display:flex;gap:4px}
+.tri button{border:1.5px solid var(--line2);background:#fff;border-radius:9px;min-height:40px;min-width:62px;padding:4px 8px;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink2)}
+.tri button[data-s=must][aria-pressed=true]{background:var(--must);border-color:var(--must);color:#fff}
+.tri button[data-s=maybe][aria-pressed=true]{background:var(--maybe);border-color:var(--maybe);color:#fff}
+.tri button[data-s=dont][aria-pressed=true]{background:var(--dont);border-color:var(--dont);color:#fff}
+.momrow{display:grid;grid-template-columns:220px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.momrow:first-child{border-top:0}
+.momrow .own{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.extra{display:grid;grid-template-columns:1.2fr 1fr 150px 1fr auto;gap:6px;align-items:center;margin-bottom:6px}
+.empty{padding:16px 14px;font-weight:600}
+/* sheet (reply) view */
+#sheetView .hero{background:var(--night);color:var(--cream);padding:22px 0}
+#sheetView .hero h1{font-size:46px;color:#fff}
+#sheetView .hero p{font-size:18px;margin:6px 0 0}
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sheet .panel h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.sheet ol,.sheet ul{margin:0;padding-left:22px}
+.sheet li{padding:2px 0}
+.sheet .momt td{padding:6px 8px;border-bottom:1px solid #eee3cf;vertical-align:top}
+.sheet .momt td:first-child{font-weight:800;white-space:nowrap}
+.sheet .dontp{border-color:#e7a8b0;background:#fff3f4}
+.sheet .dontp li{font-weight:800;color:var(--dont)}
+.chg li.add::marker{content:"+ "}
+.chg li.del::marker{content:"− "}
+.chg li.mod::marker{content:"~ "}
+.plans{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.plan{flex:1 1 200px;background:var(--night2);color:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.plan .price{font-family:Fraunces,Georgia,serif;font-size:44px;font-weight:800;color:#f2c35b;line-height:1}
+#proSec{background:var(--night);color:var(--cream);border-radius:16px;padding:20px}
+#proSec h2{color:#fff}
+#proSec a{color:#f2c35b}
+#proSec .ok{color:#b9e6b0;font-weight:800}
+#proSec .err{color:#ffb4a8}
+#proSec .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#proSec input{background:#fff;color:var(--ink)}
+#proSec .btn.ghost{color:var(--night)}
+footer.site{margin-top:34px;font-size:15px;border-top:1.5px solid var(--line2);padding-top:14px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;max-width:min(92vw,560px);font-size:16px;z-index:60;display:none;align-items:center}
+#toast.on{display:flex}
+.madewith{font-size:14px;text-align:center;padding:18px 16px 26px}
+@media (max-width:860px){
+  .top .in,.ed,.sheet,#proSec .cols{grid-template-columns:1fr}
+  .top h1{font-size:46px}
+  .card{transform:none;max-width:420px}
+  .momrow{grid-template-columns:1fr}
+  .extra{grid-template-columns:1fr 1fr}
+  .extra .x{justify-self:end}
+}
+@media (max-width:520px){
+  h2{font-size:27px}
+  #coupleView .hero h1,#sheetView .hero h1{font-size:36px}
+  .song{gap:6px;padding:8px 10px}
+  .song .t{font-size:16px;line-height:1.25}
+  .tri{gap:3px}
+  .tri button{min-width:50px;padding:3px 5px;font-size:13px;min-height:40px}
+  .bar .btn{flex:1 1 100%}
+}
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:block;color:#000;font:11.5pt/1.3 Figtree,Arial,sans-serif}
+  #printArea h1{font:800 24pt/1.1 Fraunces,Georgia,serif;margin:0}
+  #printArea .sub{margin:2pt 0 10pt;font-size:12pt}
+  #printArea h2{font:800 13pt/1.2 Figtree,Arial,sans-serif;margin:10pt 0 3pt;border-bottom:1.5pt solid #000;text-transform:uppercase;letter-spacing:.04em}
+  #printArea table{border-collapse:collapse;width:100%}
+  #printArea td{padding:2pt 4pt;border-bottom:.5pt solid #999;vertical-align:top}
+  #printArea .cols{columns:2;column-gap:18pt}
+  #printArea .cols div{break-inside:avoid}
+  #printArea .dont{font-weight:800}
+  #printArea .foot{font-size:8pt;margin-top:10pt}
+}
+</style>
+</head>
+<body>
+<p id="inApp" hidden class="note warn" style="margin:0;border-radius:0">You're in an app's built-in browser, which may forget what you type. Open this page in Safari or Chrome to keep it.</p>
+
+<!-- ===================== musician side ===================== -->
+<div id="bandView">
+<header class="top"><div class="in">
+  <div>
+    <h1>Setlist <i>Picks</i></h1>
+    <p>Your song list, as a menu your couple ticks. Paste your repertoire once. Each couple gets a link, marks <b>must play</b>, <b>if there's time</b> and <b>don't play</b>, picks a song for each moment, and sends it back. It opens as your setlist for the night.</p>
+    <ol class="steps"><li><b>1</b>Paste your song list</li><li><b>2</b>Send the couple a link</li><li><b>3</b>Open their reply, print the night</li></ol>
+  </div>
+  <div class="card" aria-hidden="true">
+    <h3>Ana &amp; Ben · Jun 12</h3>
+    <div class="l"><span>First dance</span><b>At Last</b></div>
+    <div class="l"><span>September</span><span class="st must">Must play</span></div>
+    <div class="l"><span>Valerie</span><span class="st maybe">If there's time</span></div>
+    <div class="l"><span>Cha Cha Slide</span><span class="st dont">Don't play</span></div>
+  </div>
+</div></header>
+<main>
+  <section aria-labelledby="hList" style="margin-top:22px">
+    <div class="menus" id="menuTabs" hidden></div>
+    <h2 id="hList">Your song list</h2>
+    <div class="ed">
+      <div class="panel">
+        <label for="songText">Paste it here, one song per line</label>
+        <textarea id="songText" spellcheck="false" placeholder="## Motown
+My Girl - The Temptations
+September - Earth, Wind &amp; Fire
+
+## First dances
+At Last - Etta James
+Perfect - Ed Sheeran"></textarea>
+        <p style="margin-top:8px;font-size:15px">Copy straight from your website, a PDF, a Word file or a spreadsheet. <b>Title - Artist</b>, <b>Title by Artist</b> and spreadsheet columns all work. A line like <b>## Motown</b> or <b>MOTOWN</b> starts a section. A https:// link on a line becomes a "listen" link for the couple.</p>
+        <div class="row"><button class="btn ghost small" id="btnSample">Fill in a sample list</button></div>
+      </div>
+      <div>
+        <p class="count" id="songCount">No songs yet.</p>
+        <div class="parsed" id="parsed"><p class="empty">Paste your list on the left. You'll see here exactly what your couple will see.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hAsk">
+    <h2 id="hAsk">What you ask the couple</h2>
+    <div class="panel">
+      <div class="row">
+        <div class="f"><label for="actName">Your band or act name</label><input id="actName" type="text" maxlength="60" placeholder="e.g. The Velvet Hour"></div>
+        <div class="f"><label for="actMail">Where should their picks come back? (your email, optional)</label><input id="actMail" type="email" maxlength="190" placeholder="bookings@yourband.com"></div>
+        <div class="f sm"><label for="kind">You play the</label><select id="kind"><option value="reception">Reception / party</option><option value="ceremony">Ceremony / cocktails</option><option value="none">Other event</option></select></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="f"><label for="intro">A note at the top of their page</label><textarea id="intro" maxlength="400" style="min-height:70px" placeholder="Tick what you love and what you never want to hear. We'll build the night around it."></textarea></div>
+      </div>
+      <h3 style="margin:16px 0 8px">The moments they pick a song for</h3>
+      <div class="moms" id="moms"></div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost small" id="btnAddMom">+ Add a moment</button><button class="btn ghost small" id="btnResetMom">Use the usual moments</button></div>
+      <h3 style="margin:16px 0 8px">Limits</h3>
+      <div class="row">
+        <div class="f sm"><label for="mustMax">Most must-plays (0 = no limit)</label><input id="mustMax" type="number" min="0" max="200" inputmode="numeric"></div>
+        <div class="f sm"><label for="dontMax">Most don't-plays (0 = no limit)</label><input id="dontMax" type="number" min="0" max="200" inputmode="numeric"></div>
+        <div class="f"><label style="display:flex;gap:8px;align-items:center;font-weight:800"><input id="own" type="checkbox" style="width:22px;min-height:22px"> They can ask for songs that aren't on the list</label>
+          <input id="ownNote" type="text" maxlength="200" placeholder="e.g. New songs: $150 each, at least 8 weeks before the wedding"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hSend">
+    <h2 id="hSend">Send it to a couple</h2>
+    <div class="panel">
+      <p>One link works for every couple. Each couple's picks stay on their own phone until they press send, and come back to you as a link of their own.</p>
+      <div class="sendbox">
+        <button class="btn" id="btnCopyMenu">Copy the couple's link</button>
+        <button class="btn ghost" id="btnMailMenu">Email it…</button>
+        <button class="btn ghost" id="btnShareMenu" hidden>Share…</button>
+        <a class="btn ghost" id="btnPreview" href="#" target="_blank" rel="noopener">See it as your couple will</a>
+      </div>
+      <p id="menuMsg" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="hWed">
+    <h2 id="hWed">Couples' picks</h2>
+    <div class="panel">
+      <p>When a couple sends their picks, open their link: it shows up here as a setlist for the night. Or paste it:</p>
+      <div class="row"><div class="f"><label for="pasteReply">A couple's link</label><input id="pasteReply" type="url" placeholder="https://samsbench.com/setlist-picks/#r=…"></div><button class="btn ghost" id="btnOpenReply">Open</button></div>
+      <div id="wedList" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost small pro" id="btnCsv">Download every wedding (CSV)</button><button class="btn ghost small" id="btnBackup">Download a backup</button><button class="btn ghost small" id="btnRestore">Restore a backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+    </div>
+  </section>
+
+  <section id="proSec" aria-labelledby="hPro">
+    <div class="cols">
+      <div>
+        <h2 id="hPro">Pro: every wedding kept, and what changed</h2>
+        <ul>
+          <li><b>Every wedding in one place.</b> Free keeps <span id="freeN">3</span> couples' picks at a time; Pro keeps the whole season.</li>
+          <li><b>What changed.</b> When a couple sends their picks again, Pro shows exactly which songs they added, dropped or moved.</li>
+          <li><b>More than one list.</b> A ceremony list and a party list, or one per band you run.</li>
+          <li><b>The season as a spreadsheet</b> (CSV): every wedding, moment and song.</li>
+        </ul>
+        <p>Free stays free: your list, the couple's link, their picks back as a setlist, printing and copying.</p>
+        <div id="proState"></div>
+      </div>
+      <div id="proBuy">
+        <div class="plans">
+          <div class="plan"><span class="price" id="priceOnce">$39</span><span>once, yours for good</span><a class="btn" id="buyLink" href="#" target="_top" style="background:#f2c35b;color:var(--night)">Get Pro for $39</a></div>
+          <div class="plan"><span class="price" id="priceYear">$12</span><span>a year, cancel any time</span><a class="btn ghost" id="buyYear" href="#" target="_top" style="background:var(--cream)">Get Pro for $12/yr</a></div>
+        </div>
+        <p>Secure checkout by Whop, a payment company. Card, Apple Pay or PayPal, with a receipt.</p>
+        <label for="proKey"><b>Already bought? Enter the email you paid with, or a gift code.</b></label>
+        <div class="row" style="margin-top:6px"><input type="text" id="proKey" placeholder="you@example.com or gift code" style="flex:1 1 220px;width:auto"><button class="btn ghost" id="btnUnlock" style="background:var(--cream)">Unlock Pro</button></div>
+        <p id="proMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hShare" style="margin-top:28px">
+    <h2 id="hShare" style="font-size:26px">Know a band that still emails PDFs back and forth?</h2>
+    <div class="row"><button class="btn ghost" id="btnShare">Copy a link to send them</button></div>
+  </section>
+
+  <footer class="site">
+    <p><b>Nothing is uploaded.</b> Your song list and each couple's picks travel inside the links themselves and are kept in this browser. iPhone Safari can clear saved pages after 7 days without a visit, so download a backup now and then.</p>
+    <p>Setlist Picks is made by Sam's Bench · <a href="https://samsbench.com/">samsbench.com</a></p>
+    <p class="sb-contact" style="margin:10px 0 0;font-size:14px">Questions or refunds: <a href="mailto:sam@samsbench.com">sam@samsbench.com</a> · <a href="https://samsbench.com/privacy/">Privacy</a> · <a href="https://samsbench.com/terms/">Terms</a> · <a href="https://samsbench.com/refund/">Refunds (30 days)</a></p>
+  </footer>
+</main>
+</div>
+
+<!-- ===================== couple side ===================== -->
+<div id="coupleView" hidden>
+  <p id="previewNote" class="note" hidden style="margin:0;border-radius:0;text-align:center">This is what your couple sees. Picks you make here are only a test. <a href="./" id="backFromPreview">Back to your list</a></p>
+  <header class="hero"><div class="in">
+    <h1 id="cAct"></h1>
+    <p id="cIntro"></p>
+  </div></header>
+  <div class="bar"><div class="in">
+    <div class="cts" id="cCounts"></div>
+    <button class="btn" id="btnGoSend">Send to the band</button>
+  </div></div>
+  <main>
+    <section style="margin-top:20px" aria-labelledby="hYou">
+      <h2 id="hYou">You two</h2>
+      <div class="panel"><div class="row">
+        <div class="f"><label for="cNames">Your names</label><input id="cNames" type="text" maxlength="80" placeholder="e.g. Ana & Ben"></div>
+        <div class="f sm"><label for="cDate">Wedding date</label><input id="cDate" type="date"></div>
+        <div class="f"><label for="cVenue">Venue</label><input id="cVenue" type="text" maxlength="80"></div>
+      </div></div>
+    </section>
+    <section aria-labelledby="hSongs">
+      <h2 id="hSongs">Tick the songs</h2>
+      <p id="cRule"></p>
+      <div class="filters">
+        <input id="cSearch" type="search" placeholder="Find a song or artist" aria-label="Find a song or artist">
+        <select id="cSec" aria-label="Section"></select>
+      </div>
+      <div class="filters" id="cShow" role="group" aria-label="Show"></div>
+      <div class="songs" id="cSongs"></div>
+    </section>
+    <section aria-labelledby="hMom" id="momSec">
+      <h2 id="hMom">A song for each moment</h2>
+      <div class="panel" id="cMoms"></div>
+    </section>
+    <section aria-labelledby="hExtra" id="extraSec">
+      <h2 id="hExtra">Songs that aren't on the list</h2>
+      <p id="cOwnNote"></p>
+      <div id="cExtras"></div>
+      <button class="btn ghost small" id="btnAddExtra">+ Add a song</button>
+    </section>
+    <section aria-labelledby="hNotes">
+      <h2 id="hNotes">Anything else they should know</h2>
+      <textarea id="cNotes" maxlength="1500" placeholder="Grandma requests a Motown set. No line dances, please. Our families are…"></textarea>
+    </section>
+    <section aria-labelledby="hSendC" id="sendSec">
+      <h2 id="hSendC">Send your picks</h2>
+      <div class="panel">
+        <p id="sendLead">Your picks are saved on this phone. When you're ready, send them; you can change them and send again any time.</p>
+        <div class="sendbox"><button class="btn" id="btnMakeReply">Make the link for the band</button><button class="btn ghost" id="btnPrintPicks">Print my picks</button></div>
+        <div id="replyOut" hidden style="margin-top:12px">
+          <div class="sendbox"><a class="btn" id="btnMailReply" href="#">Email it to the band</a><button class="btn ghost" id="btnCopyReply">Copy the link</button><button class="btn ghost" id="btnShareReply" hidden>Share…</button></div>
+          <p style="margin-top:10px">The link holds your picks. Changed your mind later? Come back to this page, change the ticks and send again.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <p class="madewith">Picks are kept on this phone and travel inside the link; nothing is uploaded. · Made with <a href="https://samsbench.com/setlist-picks/?via=cpl" id="madeLink">Setlist Picks</a>, free for musicians</p>
+</div>
+
+<!-- ===================== the reply, as the night's setlist ===================== -->
+<div id="sheetView" hidden>
+  <header class="hero"><div class="in">
+    <p id="sAct"></p>
+    <h1 id="sNames"></h1>
+    <p id="sWhen"></p>
+  </div></header>
+  <main>
+    <div id="sNotice" style="margin-top:16px"></div>
+    <div class="sendbox" style="margin:16px 0">
+      <button class="btn" id="btnPrintSheet">Print the setlist</button>
+      <button class="btn ghost" id="btnCopyText">Copy as text</button>
+      <button class="btn ghost" id="btnSaveWed" hidden>Keep this wedding</button>
+      <a class="btn ghost" href="./" id="btnBackHome">Your song list</a>
+    </div>
+    <div id="sChanges"></div>
+    <div class="sheet" id="sBody"></div>
+  </main>
+</div>
+
+<div id="printArea"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*CORE-START*/
+var SP = (function(){
+  'use strict';
+  var MAX_SONGS = 1200, MAX_T = 120, MAX_A = 80, MAX_SEC = 60, MAX_MOM = 16;
+  var STATES = ['', 'must', 'maybe', 'dont'];
+  var PRESETS = {
+    reception: ['Grand entrance', 'First dance', 'Father-daughter dance', 'Mother-son dance', 'Cake cutting', 'Last song of the night'],
+    ceremony: ['Guests arriving (first piece)', 'Seating of the family', 'Wedding party walks in', 'Entrance of the bride', 'Signing / unity ceremony', 'Recessional (walking out)'],
+    none: []
+  };
+  function clip(s, n){ return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
+  function id(p){ var a = 'abcdefghijkmnpqrstuvwxyz23456789', s = p || ''; for(var i = 0; i < 8; i++) s += a.charAt(Math.floor(Math.random() * a.length)); return s; }
+  function okId(s){ return typeof s === 'string' && /^[a-z0-9]{2,16}$/.test(s); }
+  function okUrl(u){ u = clip(u, 300); return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; }
+
+  /* ---------- reading a pasted song list ----------
+     One song per line. Understands: "Title - Artist", "Title – Artist", "Title by Artist", "Title, Artist" (only with one comma),
+     tab-separated rows copied from a spreadsheet (title, artist, section), and a CSV header row (Title/Song, Artist/Composer, Genre/Section/Category).
+     A section line: "## Motown", "Motown:", or a short ALL-CAPS line with no separator. A link (https://...) anywhere on the line becomes the song's listen link.
+     Numbered lists ("1. ", "12) ") and bullets lose their numbers. */
+  var SEP = /\s+[-–—|]\s+/;
+  function stripNum(s){ return s.replace(/^\s*(?:[•●▪*–—-]\s+|\d{1,4}\s*[.)]\s+|\d{1,4}\s+-\s+)/, ''); }
+  function splitCsv(line){
+    var out = [], cur = '', q = false;
+    for(var i = 0; i < line.length; i++){
+      var c = line.charAt(i);
+      if(q){ if(c === '"'){ if(line.charAt(i + 1) === '"'){ cur += '"'; i++; } else q = false; } else cur += c; }
+      else if(c === '"') q = true; else if(c === ','){ out.push(cur); cur = ''; } else cur += c;
+    }
+    out.push(cur); return out;
+  }
+  function headerMap(cells){
+    var m = {t:-1, a:-1, g:-1, u:-1}, hit = 0;
+    cells.forEach(function(c, i){
+      var k = clip(c, 40).toLowerCase();
+      if(m.t < 0 && /^(song|title|song title|track|piece|name)$/.test(k)){ m.t = i; hit++; }
+      else if(m.a < 0 && /^(artist|composer|performer|by|original artist|band|singer)$/.test(k)){ m.a = i; hit++; }
+      else if(m.g < 0 && /^(genre|section|category|style|type|set|decade|era)$/.test(k)){ m.g = i; hit++; }
+      else if(m.u < 0 && /^(link|url|listen|youtube|spotify|audio|sample)$/.test(k)){ m.u = i; hit++; }
+    });
+    return hit && m.t >= 0 ? m : null;
+  }
+  function parseList(text){
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n'), songs = [], sec = '', map = null, mode = '', skipped = 0, seen = {};
+    for(var li = 0; li < lines.length && songs.length < MAX_SONGS; li++){
+      var raw = lines[li], line = raw.trim(); if(!line) continue;
+      var cells = null;
+      if(raw.indexOf('\t') >= 0) cells = raw.split('\t');
+      else if(mode === 'csv' || (!songs.length && !map && /,/.test(line) && headerMap(splitCsv(line)))) cells = splitCsv(line);
+      if(cells && !map && !songs.length){ var hm = headerMap(cells); if(hm){ map = hm; mode = raw.indexOf('\t') >= 0 ? 'tab' : 'csv'; continue; } }
+      var t = '', a = '', g = '', u = '';
+      var urlM = line.match(/https:\/\/[^\s"'<>,]+/i);
+      if(cells && (map || cells.length >= 2)){
+        var m = map || {t:0, a:1, g:2, u:-1};
+        cells = cells.map(function(c){ return c.trim(); });
+        if(cells.every(function(c){ return !c; })) continue;
+        t = cells[m.t] || ''; a = m.a >= 0 ? cells[m.a] || '' : ''; g = m.g >= 0 ? cells[m.g] || '' : ''; u = m.u >= 0 ? cells[m.u] || '' : '';
+        if(!u){ cells.forEach(function(c){ if(!u && /^https:\/\//i.test(c)) u = c; }); }
+        if(!t && g){ sec = clip(g, MAX_SEC); continue; }
+      } else {
+        var l2 = urlM ? line.replace(urlM[0], ' ').trim() : line; u = urlM ? urlM[0] : '';
+        l2 = l2.replace(/[\s([]+$/, '').replace(/\(\s*\)$/, '').trim();
+        var head = l2.match(/^#+\s*(.+)$/) || l2.match(/^([^-–—|,:]{2,50}):\s*$/) || l2.match(/^\[(.{2,50})\]$/);
+        if(head){ sec = clip(head[1].replace(/:$/, ''), MAX_SEC); continue; }
+        if(!SEP.test(l2) && !/\sby\s/i.test(l2) && l2.length <= 40 && /[A-Z]/.test(l2) && l2 === l2.toUpperCase() && /[A-Z]{3}/.test(l2) && !/^\d/.test(l2)){ sec = clip(l2, MAX_SEC); continue; }
+        l2 = stripNum(l2);
+        if(SEP.test(l2)){ var parts = l2.split(SEP); t = parts.shift(); a = parts.join(' - '); }
+        else if(/\s+by\s+/i.test(l2)){ var k = l2.search(/\s+by\s+/i); t = l2.slice(0, k); a = l2.slice(k).replace(/^\s+by\s+/i, ''); }
+        else if((l2.match(/,/g) || []).length === 1 && !/^".*"$/.test(l2)){ var c2 = l2.split(','); t = c2[0]; a = c2[1]; }
+        else t = l2;
+        var qm = t.match(/^["“](.+)["”]$/); if(qm) t = qm[1];
+      }
+      t = clip(stripNum(t), MAX_T); a = clip(a, MAX_A); g = clip(g, MAX_SEC) || sec;
+      if(!t || /^(title|song|songs|song list|repertoire|setlist)$/i.test(t)){ skipped++; continue; }
+      var key = (t + '|' + a).toLowerCase();
+      if(seen[key]){ skipped++; continue; } seen[key] = 1;
+      var s = {t:t}; if(a) s.a = a; if(g) s.g = g; var uu = okUrl(u); if(uu) s.u = uu;
+      songs.push(s);
+    }
+    return {songs:songs, skipped:skipped, capped:songs.length >= MAX_SONGS};
+  }
+  function songsToText(songs){
+    var out = [], sec = null;
+    (songs || []).forEach(function(s){
+      var g = s.g || '';
+      if(g !== sec){ if(g){ if(out.length) out.push(''); out.push('## ' + g); } sec = g; }
+      out.push(s.t + (s.a ? ' - ' + s.a : '') + (s.u ? ' ' + s.u : ''));
+    });
+    return out.join('\n');
+  }
+  function sections(songs){ var o = [], s = {}; (songs || []).forEach(function(x){ var g = x.g || ''; if(!s[g]){ s[g] = 1; o.push(g); } }); return o; }
+
+  /* ---------- the menu (what the musician sends) ---------- */
+  function cleanMenu(m){
+    if(!m || typeof m !== 'object') return null;
+    var songs = (Array.isArray(m.songs) ? m.songs : []).slice(0, MAX_SONGS).map(function(s){
+      if(!s || typeof s !== 'object') return null; var t = clip(s.t, MAX_T); if(!t) return null;
+      var o = {t:t}, a = clip(s.a, MAX_A), g = clip(s.g, MAX_SEC), u = okUrl(s.u); if(a) o.a = a; if(g) o.g = g; if(u) o.u = u; return o;
+    }).filter(Boolean);
+    var moms = (Array.isArray(m.moments) ? m.moments : []).map(function(x){ return clip(x, 60); }).filter(Boolean).slice(0, MAX_MOM);
+    var lim = function(v, d, hi){ v = Math.floor(+v); return isFinite(v) && v >= 0 && v <= hi ? v : d; };
+    return {
+      v:1, id: okId(m.id) ? m.id : id('m'), act: clip(m.act, 60), mail: /^[^\s@<>"]{1,64}@[^\s@<>"]{1,120}\.[a-z]{2,}$/i.test(clip(m.mail, 190)) ? clip(m.mail, 190) : '',
+      kind: PRESETS[m.kind] ? m.kind : 'reception', intro: clip(m.intro, 400), songs: songs, moments: moms,
+      mustMax: lim(m.mustMax, 15, 200), dontMax: lim(m.dontMax, 0, 200), own: !!m.own, ownNote: clip(m.ownNote, 200),
+      src: clip(m.src, 24).replace(/[^a-z0-9-]/g, ''), ed: +m.ed || 0
+    };
+  }
+  function blankMenu(kind){ kind = PRESETS[kind] ? kind : 'reception'; return cleanMenu({id:id('m'), kind:kind, moments:PRESETS[kind].slice(), mustMax: kind === 'ceremony' ? 0 : 15, own:true}); }
+  /* short fingerprint of the song list, so a reply can tell whether the band has changed the list since */
+  function fnv(s){ var h = 0x811c9dc5; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(36)).slice(-7); }
+  function menuSig(m){ return fnv((m.songs || []).map(function(s){ return s.t + '|' + (s.a || ''); }).join('\n')); }
+
+  /* ---------- the couple's picks ---------- */
+  function blankPicks(menu){ return {v:1, rid: id('r'), mid: menu.id, sig: menuSig(menu), names:'', date:'', venue:'', st:{}, mom:{}, extra:[], notes:'', sent:0}; }
+  function songKey(s){ return fnv(s.t.toLowerCase() + '|' + (s.a || '').toLowerCase()); }
+  function cleanPicks(p, menu){
+    if(!p || typeof p !== 'object') return null;
+    var out = blankPicks(menu); if(okId(p.rid)) out.rid = p.rid;
+    out.names = clip(p.names, 80); out.date = /^\d{4}-\d{2}-\d{2}$/.test(p.date || '') ? p.date : ''; out.venue = clip(p.venue, 80); out.notes = clip(p.notes, 1500); out.sent = +p.sent || 0;
+    var keys = {}; menu.songs.forEach(function(s){ keys[songKey(s)] = 1; });
+    if(p.st && typeof p.st === 'object') Object.keys(p.st).forEach(function(k){ if(keys[k] && STATES.indexOf(p.st[k]) > 0) out.st[k] = p.st[k]; });
+    if(p.mom && typeof p.mom === 'object') menu.moments.forEach(function(name){ var x = p.mom[name]; if(x && typeof x === 'object'){ var k = String(x.k || ''), t = clip(x.t, MAX_T); if(keys[k]) out.mom[name] = {k:k}; else if(t) out.mom[name] = {t:t, a:clip(x.a, MAX_A)}; } });
+    out.extra = (Array.isArray(p.extra) ? p.extra : []).slice(0, 40).map(function(e){ var t = clip(e && e.t, MAX_T); return t ? {t:t, a:clip(e.a, MAX_A), n:clip(e.n, 160), w: e.w === 'dont' ? 'dont' : 'must'} : null; }).filter(Boolean);
+    return out;
+  }
+  function counts(p){ var c = {must:0, maybe:0, dont:0}; Object.keys(p.st).forEach(function(k){ c[p.st[k]]++; }); return c; }
+
+  /* The reply carries the chosen songs' names, not positions, so the band can open it anywhere (another phone, a laptop without the list). */
+  function buildReply(menu, p){
+    var by = {}; menu.songs.forEach(function(s){ by[songKey(s)] = s; });
+    var L = {must:[], maybe:[], dont:[]};
+    menu.songs.forEach(function(s){ var st = p.st[songKey(s)]; if(st) L[st].push(s.a ? [s.t, s.a] : [s.t]); });
+    var mom = menu.moments.map(function(name){ var x = p.mom[name]; if(!x) return [name]; if(x.k && by[x.k]) return [name, by[x.k].t, by[x.k].a || '', 1]; return [name, x.t, x.a || '', 0]; });
+    return {v:1, rid:p.rid, mid:menu.id, sig:menuSig(menu), act:menu.act, kind:menu.kind, names:p.names, date:p.date, venue:p.venue,
+      must:L.must, maybe:L.maybe, dont:L.dont, mom:mom, extra:p.extra.map(function(e){ return [e.t, e.a || '', e.n || '', e.w]; }), notes:p.notes, at:Date.now(), src:menu.src || ''};
+  }
+  function cleanReply(r){
+    if(!r || typeof r !== 'object' || r.v !== 1) return null;
+    var pair = function(x){ if(!Array.isArray(x)) return null; var t = clip(x[0], MAX_T); return t ? (clip(x[1], MAX_A) ? [t, clip(x[1], MAX_A)] : [t]) : null; };
+    var list = function(a){ return (Array.isArray(a) ? a : []).slice(0, MAX_SONGS).map(pair).filter(Boolean); };
+    return {v:1, rid: okId(r.rid) ? r.rid : id('r'), mid: okId(r.mid) ? r.mid : '', sig: clip(r.sig, 12), act: clip(r.act, 60), kind: PRESETS[r.kind] ? r.kind : 'reception',
+      names: clip(r.names, 80), date: /^\d{4}-\d{2}-\d{2}$/.test(r.date || '') ? r.date : '', venue: clip(r.venue, 80),
+      must: list(r.must), maybe: list(r.maybe), dont: list(r.dont),
+      mom: (Array.isArray(r.mom) ? r.mom : []).slice(0, MAX_MOM).map(function(x){ if(!Array.isArray(x)) return null; var n = clip(x[0], 60); if(!n) return null; var t = clip(x[1], MAX_T); return t ? [n, t, clip(x[2], MAX_A), x[3] ? 1 : 0] : [n]; }).filter(Boolean),
+      extra: (Array.isArray(r.extra) ? r.extra : []).slice(0, 40).map(function(x){ if(!Array.isArray(x)) return null; var t = clip(x[0], MAX_T); return t ? [t, clip(x[1], MAX_A), clip(x[2], 160), x[3] === 'dont' ? 'dont' : 'must'] : null; }).filter(Boolean),
+      notes: clip(r.notes, 1500), at: +r.at > 0 && +r.at < 4102444800000 ? +r.at : 0, src: clip(r.src, 24).replace(/[^a-z0-9-]/g, '')};
+  }
+  /* what changed between two sends from the same couple */
+  function diff(oldR, newR){
+    var name = function(x){ return x[0] + (x[1] ? ' - ' + x[1] : ''); }, out = [];
+    ['must', 'maybe', 'dont'].forEach(function(k){
+      var a = {}, b = {}; oldR[k].forEach(function(x){ a[name(x)] = 1; }); newR[k].forEach(function(x){ b[name(x)] = 1; });
+      Object.keys(b).forEach(function(n){ if(!a[n]) out.push({k:k, op:'+', s:n}); });
+      Object.keys(a).forEach(function(n){ if(!b[n]) out.push({k:k, op:'-', s:n}); });
+    });
+    var om = {}; oldR.mom.forEach(function(x){ om[x[0]] = x[1] ? name([x[1], x[2]]) : ''; });
+    newR.mom.forEach(function(x){ var now = x[1] ? name([x[1], x[2]]) : ''; if((om[x[0]] || '') !== now) out.push({k:'mom', op:'~', s:x[0] + ': ' + (now || '(none)'), was: om[x[0]] || '(none)'}); });
+    var oe = {}, ne = {}; oldR.extra.forEach(function(x){ oe[name(x)] = 1; }); newR.extra.forEach(function(x){ ne[name(x)] = 1; });
+    Object.keys(ne).forEach(function(n){ if(!oe[n]) out.push({k:'extra', op:'+', s:n}); });
+    Object.keys(oe).forEach(function(n){ if(!ne[n]) out.push({k:'extra', op:'-', s:n}); });
+    if(oldR.notes !== newR.notes) out.push({k:'notes', op:'~', s:'Notes changed'});
+    return out;
+  }
+  function dateText(d){ return /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10))).toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric', timeZone:'UTC'}) : ''; }
+  /* plain text for pasting into an email, a band chat or BandHelper */
+  function replyText(r){
+    var nm = function(x){ return x[0] + (x[1] ? ' - ' + x[1] : ''); }, L = [];
+    L.push((r.names || 'Couple') + (r.date ? ' · ' + dateText(r.date) : '') + (r.venue ? ' · ' + r.venue : ''));
+    if(r.mom.length){ L.push('', 'MOMENTS'); r.mom.forEach(function(x){ L.push(x[0] + ': ' + (x[1] ? nm([x[1], x[2]]) + (x[3] ? '' : ' (not on our list)') : '-')); }); }
+    L.push('', 'MUST PLAY (' + r.must.length + ')'); r.must.forEach(function(x){ L.push('* ' + nm(x)); });
+    L.push('', 'PLAY IF THERE IS TIME (' + r.maybe.length + ')'); r.maybe.forEach(function(x){ L.push('- ' + nm(x)); });
+    L.push('', 'DO NOT PLAY (' + r.dont.length + ')'); r.dont.forEach(function(x){ L.push('x ' + nm(x)); });
+    if(r.extra.length){ L.push('', 'NOT ON OUR LIST'); r.extra.forEach(function(x){ L.push((x[3] === 'dont' ? 'x ' : '+ ') + nm(x) + (x[2] ? ' (' + x[2] + ')' : '')); }); }
+    if(r.notes){ L.push('', 'NOTES', r.notes); }
+    return L.join('\n');
+  }
+  function csvCell(s){ s = String(s == null ? '' : s); if(/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  function weddingsCsv(list){
+    var rows = [['Date', 'Couple', 'Venue', 'List', 'Song', 'Artist', 'Note']];
+    (list || []).forEach(function(w){ var r = w.r;
+      r.mom.forEach(function(x){ rows.push([r.date, r.names, r.venue, x[0], x[1] || '', x[2] || '', x[1] && !x[3] ? 'not on our list' : '']); });
+      [['must', 'Must play'], ['maybe', 'If there is time'], ['dont', 'Do not play']].forEach(function(k){ r[k[0]].forEach(function(x){ rows.push([r.date, r.names, r.venue, k[1], x[0], x[1] || '', '']); }); });
+      r.extra.forEach(function(x){ rows.push([r.date, r.names, r.venue, x[3] === 'dont' ? 'Do not play (not on our list)' : 'Request (not on our list)', x[0], x[1], x[2]]); });
+      if(r.notes) rows.push([r.date, r.names, r.venue, 'Notes', '', '', r.notes]);
+    });
+    return rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+  }
+
+  /* ---------- links: JSON -> deflate (zlib) -> base64url ("z" prefix); "u" prefix = not compressed (old browsers) ---------- */
+  function b64u(bytes){ var s = ''; for(var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(s){ s = s.replace(/-/g, '+').replace(/_/g, '/'); while(s.length % 4) s += '='; var b = atob(s), out = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) out[i] = b.charCodeAt(i); return out; }
+  function pipe(bytes, stream){ return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer().then(function(b){ return new Uint8Array(b); }); }
+  function pack(obj){
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if(typeof CompressionStream === 'function'){ try{ return pipe(bytes, new CompressionStream('deflate')).then(function(z){ return 'z' + b64u(z); }); }catch(e){} }
+    return Promise.resolve('u' + b64u(bytes));
+  }
+  function unpack(s){
+    return Promise.resolve().then(function(){
+      s = String(s || '').trim().replace(/[)\].,;'">]+$/, '');
+      if(s.length > 400000 || !/^[zu][A-Za-z0-9_-]+$/.test(s)) throw new Error('bad link');
+      var bytes = unb64u(s.slice(1));
+      if(s.charAt(0) === 'u') return bytes;
+      if(typeof DecompressionStream !== 'function') throw new Error('old browser');
+      return pipe(bytes, new DecompressionStream('deflate'));
+    }).then(function(b){ var t = new TextDecoder().decode(b); if(t.length > 2000000) throw new Error('too big'); return JSON.parse(t); });
+  }
+  /* the menu goes in the link short-keyed */
+  function menuWire(m){ return {v:1, i:m.id, n:m.act, e:m.mail, k:m.kind, x:m.intro, s:m.songs.map(function(s){ var a = [s.t, s.a || '', s.g || '']; if(s.u) a.push(s.u); while(a.length > 1 && !a[a.length - 1]) a.pop(); return a.length === 1 ? a[0] : a; }), o:m.moments, mm:m.mustMax, dm:m.dontMax, w:m.own ? 1 : 0, wn:m.ownNote, r:m.src, d:m.ed}; }
+  function menuUnwire(w){
+    if(!w || w.v !== 1) return null;
+    return cleanMenu({id:w.i, act:w.n, mail:w.e, kind:w.k, intro:w.x, songs:(Array.isArray(w.s) ? w.s : []).map(function(x){ return typeof x === 'string' ? {t:x} : Array.isArray(x) ? {t:x[0], a:x[1], g:x[2], u:x[3]} : null; }), moments:w.o, mustMax:w.mm, dontMax:w.dm, own:!!w.w, ownNote:w.wn, src:w.r, ed:w.d});
+  }
+  return {PRESETS:PRESETS, STATES:STATES, MAX_SONGS:MAX_SONGS, clip:clip, id:id, parseList:parseList, songsToText:songsToText, sections:sections,
+    cleanMenu:cleanMenu, blankMenu:blankMenu, menuSig:menuSig, songKey:songKey, blankPicks:blankPicks, cleanPicks:cleanPicks, counts:counts,
+    buildReply:buildReply, cleanReply:cleanReply, diff:diff, replyText:replyText, weddingsCsv:weddingsCsv, dateText:dateText,
+    pack:pack, unpack:unpack, menuWire:menuWire, menuUnwire:menuUnwire, csvCell:csvCell};
+})();
+/*CORE-END*/
+</script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var SITE = 'https://samsbench.com/setlist-picks/';
+var APP_KEY = 'setlist-picks';
+var VERIFY_URL = 'https://app-bizz-api.whop.site/api/verify';
+var CHECKOUT_HOME = 'https://whop.com/checkout/ch_Xe6eg53xYUzH5JO/';         // $39 one-time, returns to SITE?bought=1#proSec
+var CHECKOUT_PLAN = 'https://whop.com/checkout/plan_4NyS0UIf4qZfE';         // same price; used with ?a=<affiliate>
+var CHECKOUT_YEAR = 'https://whop.com/checkout/ch_pFyWnVbDL0lMhdw/';          // $12 a year
+var CHECKOUT_YEAR_PLAN = 'https://whop.com/checkout/plan_KBlelGyxB0PiE';
+var PRICE = '$39', PRICE_YEAR = '$12';
+/* gift codes are checked by app-bizz-api (11-25 attack fix #6); build.py writes their fingerprints to gift_hashes.json */
+var GIFT_OK = {};
+function giftAsk(h){ return fetch(VERIFY_URL, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({app:APP_KEY, gift:h})}).then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(j){ if(!j || !j.ok) throw new Error('bad reply'); GIFT_OK[h] = !!j.valid; return GIFT_OK[h]; }); }
+var GIFT_LEGACY = [];   // build.py leaves this empty
+var KEY = 'sp.v1', PROKEY = 'sp.pro', FREE_WED = 3, FREE_MENUS = 1;
+
+/* ---------- measurement (GoatCounter). ?via= follows the visitor down the funnel (Turn-In Clock / Bunch Order pattern). ----------
+   Letters: each musician has their own code (spa-xxxx with an audience, spc-xxxx control; bulk lists spb + 4 digits) and a pass-on
+   link (code + "-s"). Landing on your own code: via-<code>, once per browser. Landing on a pass-on link in a browser that never opened
+   the owner's own link: via-spshare at once, and via-<code>-s only when this browser really builds a list (10+ songs) within 14 days.
+   The musician's code rides inside the couple's link and back inside the reply, so the couple's events and the musician opening the
+   reply are counted for that letter too (couple-open.<group>, couple-sent.<group>, reply-open.<group>, and .<code> on the key ones). */
+var GC_CODE = 'setlistpicks';
+var OWN_RE = /^(sp[ac](?=-)|spb(?=\d))(?:-[a-z0-9]{4}|\d{4})(-s)?$/, VIA_EV = '', UNSHARE = '';
+function viaGroup(v){ var m = OWN_RE.exec(v || ''); return m ? (m[2] ? (m[1] === 'spb' ? 'spbshare' : 'spshare') : m[1]) : (v || ''); }
+function lsGet(k, d){ try{ var t = localStorage.getItem(k); return t ? JSON.parse(t) : d; }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+function seenVias(){ var a = lsGet('sp.vias', []); return Array.isArray(a) ? a : []; }
+var PENDING_S = '';
+var STICKY_TEST = false;
+try{
+  var q0 = new URLSearchParams(location.search), v0 = (q0.get('via') || '').toLowerCase();
+  if(v0 === 'selftest-off') localStorage.removeItem('sp.selftest');
+  else if(v0.indexOf('selftest') === 0) localStorage.setItem('sp.selftest', v0.replace(/[^a-z0-9-]/g, '').slice(0, 20));
+  else if(localStorage.getItem('sp.selftest')) STICKY_TEST = true;
+}catch(e){}
+var SRC = (function(){
+  var q, v = '';
+  try{ q = new URLSearchParams(location.search); v = (q.get('via') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20); }catch(e){}
+  if(STICKY_TEST){ var t = 'selftest'; try{ t = localStorage.getItem('sp.selftest') || t; }catch(e){} VIA_EV = ''; return t; }
+  if(v === 'selftest-off') v = '';
+  VIA_EV = v;
+  try{
+    var m = OWN_RE.exec(v), seen = seenVias();
+    var shared = lsGet('sp.shared', []); if(!Array.isArray(shared)) shared = [];
+    var landed = lsGet('sp.sland', []); if(!Array.isArray(landed)) landed = [];
+    if(m && !m[2]){
+      if(seen.indexOf(v) < 0){ seen.push(v); lsSet('sp.vias', seen.slice(-20)); if(shared.indexOf(v) >= 0) UNSHARE = v; }
+      else VIA_EV = '';
+    }
+    if(m && m[2]){
+      var own = v.slice(0, -2);
+      if(seen.indexOf(own) >= 0){ VIA_EV = ''; v = own; }
+      else {
+        VIA_EV = landed.indexOf(own) < 0 ? (m[1] === 'spb' ? 'spbshare' : 'spshare') : '';
+        if(landed.indexOf(own) < 0){ landed.push(own); lsSet('sp.sland', landed.slice(-20)); }
+        if(shared.indexOf(own) < 0){ var p = lsGet('sp.pendS', null); if(!p || p.v !== own) lsSet('sp.pendS', {v:own, t:Date.now()}); }
+      }
+    }
+    var ps = lsGet('sp.pendS', null);
+    if(ps && ps.v && Date.now() - ps.t < 14 * 864e5 && shared.indexOf(ps.v) < 0 && seen.indexOf(ps.v) < 0) PENDING_S = String(ps.v).replace(/[^a-z0-9-]/g, '').slice(0, 20);
+  }catch(e){}
+  try{
+    if(!v && q && q.get('a')) v = 'aff';
+    if(v){ sessionStorage.setItem('sp.src', v); return viaGroup(v); }
+    return viaGroup(sessionStorage.getItem('sp.src') || '');
+  }catch(e){ return viaGroup(v); }
+})();
+function ownCode(){ var seen = seenVias(), own = seen.length ? String(seen[seen.length - 1]) : ''; return /^(sp[ac]-[a-z0-9]{4}|spb\d{4})$/.test(own) ? own : ''; }
+function shareLink(){ var o = ownCode(); return SITE + '?via=' + (o ? o + '-s' : 'share'); }
+var FUNNEL_EV = {'tool-start':1, 'list-made':1, 'menu-sent':1, 'preview-open':1, 'reply-open':1, 'wedding-saved':1, 'print-sheet':1, 'copy-text':1,
+  'pro-view':1, 'pro-limit':1, 'buy-click':1, 'bought-return':1, 'pro-unlocked':1, 'pro-gift':1, 'share-copy':1, 'return-visit':1};
+var ALL_EVENTS = ['tool-start','list-made','menu-sent','menu-copy','menu-mail','menu-share','preview-open','couple-open','couple-pick','couple-moment','couple-sent','couple-print',
+  'reply-open','reply-self','reply-again','wedding-saved','print-sheet','copy-text','csv','menu-2','diff-shown','sample','backup','restore','return-visit',
+  'pro-view','pro-limit','buy-click','buy-once','buy-year','bought-return','pro-unlocked','pro-notfound','pro-gift','pro-lapsed','share-copy'];
+var ONCE_EVER = {'tool-start':1, 'list-made':1, 'menu-sent':1, 'preview-open':1, 'return-visit':1, 'pro-view':1, 'share-copy':1, 'print-sheet':1, 'copy-text':1, 'wedding-saved':1, 'sample':1};
+var ONCE = {}, QUEUE = [], SENDING = false, GC_READY = 0, HUSH = false;
+var SELFTEST = SRC.indexOf('selftest') === 0;
+var SKIP = false; try{ SKIP = localStorage.getItem('skipgc') === 't'; }catch(e){}
+function track(name){
+  if(SKIP) return;
+  try{
+    if(SELFTEST){ if(name !== 'via-' + SRC || STICKY_TEST) name = name + '.' + SRC; QUEUE.push(name); drain(); return; }
+    if(SRC && FUNNEL_EV[name]) QUEUE.push(name + '.' + SRC);
+    QUEUE.push(name); drain();
+  }catch(e){}
+}
+/* couple-side and reply events: counted for the musician whose link it is (code carried inside the link), never for this browser's ?via */
+function trackFor(name, code, full){
+  if(SKIP) return;
+  try{
+    if(SELFTEST){ QUEUE.push(name + '.' + SRC); drain(); return; }
+    code = String(code || '').replace(/[^a-z0-9-]/g, '').slice(0, 20);
+    var g = code.indexOf('selftest') === 0 ? '' : viaGroup(code);
+    if(g) QUEUE.push(name + '.' + g);
+    if(full && OWN_RE.test(code) && g !== code) QUEUE.push(name + '.' + code);
+    QUEUE.push(name); drain();
+  }catch(e){}
+}
+var GC_WAIT = 0;
+function drain(){
+  if(SENDING || !QUEUE.length) return;
+  if(!(window.goatcounter && window.goatcounter.count)){ if(++GC_WAIT > 40) return; SENDING = true; setTimeout(function(){ SENDING = false; drain(); }, 400); return; }
+  if(!GC_READY){ GC_READY = Date.now(); }
+  if(Date.now() - GC_READY < 1500){ SENDING = true; setTimeout(function(){ SENDING = false; drain(); }, 1500 - (Date.now() - GC_READY)); return; }
+  var n = QUEUE.shift(); SENDING = true;
+  try{ window.goatcounter.count({path: n, title: n, event: true}); }catch(e){}
+  setTimeout(function(){ SENDING = false; drain(); }, 700);
+}
+function onceSeen(name){ var o = lsGet('sp.once', {}); return !!(o && typeof o === 'object' && o[name]); }
+function markOnce(name){ var o = lsGet('sp.once', {}); if(!o || typeof o !== 'object') o = {}; o[name] = 1; lsSet('sp.once', o); }
+function trackOnce(name){
+  if(HUSH || ONCE[name]) return; ONCE[name] = 1;
+  if(ONCE_EVER[name] && !SELFTEST){ if(onceSeen(name)) return; markOnce(name); }
+  track(name);
+}
+/* once per browser per key (e.g. one couple-open per menu link) */
+function onceKey(k){ if(SELFTEST) return true; var o = lsGet('sp.onceK', []); if(!Array.isArray(o)) o = []; if(o.indexOf(k) >= 0) return false; o.push(k); lsSet('sp.onceK', o.slice(-200)); return true; }
+
+/* ---------- state ---------- */
+function isoToday(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function load(){
+  var st = lsGet(KEY, null), out = {v:1, menus:[], cur:'', raw:{}, weddings:[], firstDay:'', used:false};
+  if(st && st.v === 1){
+    out.menus = (Array.isArray(st.menus) ? st.menus : []).slice(0, 20).map(SP.cleanMenu).filter(Boolean);
+    out.raw = {}; if(st.raw && typeof st.raw === 'object') out.menus.forEach(function(m){ if(typeof st.raw[m.id] === 'string') out.raw[m.id] = st.raw[m.id].slice(0, 200000); });
+    out.weddings = (Array.isArray(st.weddings) ? st.weddings : []).slice(0, 500).map(function(w){
+      if(!w || typeof w !== 'object') return null; var r = SP.cleanReply(w.r); if(!r) return null;
+      return {r:r, saved:+w.saved || 0, prev:(Array.isArray(w.prev) ? w.prev : []).slice(-5).map(SP.cleanReply).filter(Boolean)};
+    }).filter(Boolean);
+    out.cur = typeof st.cur === 'string' ? st.cur : ''; out.firstDay = String(st.firstDay || '').slice(0, 10); out.used = !!st.used;
+  }
+  if(!out.menus.length) out.menus.push(SP.blankMenu('reception'));
+  if(!out.menus.some(function(m){ return m.id === out.cur; })) out.cur = out.menus[0].id;
+  return out;
+}
+var S = load(), UNSAVED = false, WARNED = false;
+function save(){
+  UNSAVED = !lsSet(KEY, S);
+  if(UNSAVED && !WARNED){ WARNED = true; say('This browser isn\'t saving (private window?). Copy your list somewhere safe.'); }
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+}
+function M(){ var f = null; S.menus.forEach(function(m){ if(m.id === S.cur) f = m; }); return f || S.menus[0]; }
+var PRO = lsGet(PROKEY, null) || {};
+if(typeof PRO !== 'object' || (PRO.email && typeof PRO.email !== 'string') || (PRO.gift && typeof PRO.gift !== 'string')) PRO = {};
+function isPro(){ return !!(PRO.email || PRO.gift); }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]; }); }
+var toastT = 0;
+function say(t){ var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function(){ el.classList.remove('on'); }, 4600); }
+function copyText(t){
+  if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function(){ return true; }, function(){ return fallback(); });
+  return Promise.resolve(fallback());
+  function fallback(){ try{ var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); return ok; }catch(e){ return false; } }
+}
+function downloadFile(name, text, type){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function slug(s){ return (String(s || 'wedding').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'wedding').slice(0, 40); }
+function songLabel(x){ return esc(x[0]) + (x[1] ? ' <span class="a">· ' + esc(x[1]) + '</span>' : ''); }
+function canShare(){ return !!navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || ''); }
+
+/* =====================================================================================
+   MUSICIAN SIDE
+   ===================================================================================== */
+var SAMPLE = '## Ceremony\nCanon in D - Pachelbel\nA Thousand Years - Christina Perri\nCan\'t Help Falling in Love - Elvis Presley\n\n## First dances\nAt Last - Etta James\nPerfect - Ed Sheeran\nThinking Out Loud - Ed Sheeran\nMake You Feel My Love - Adele\n\n## Motown & soul\nMy Girl - The Temptations\nSigned, Sealed, Delivered - Stevie Wonder\nAin\'t No Mountain High Enough - Marvin Gaye & Tammi Terrell\nRespect - Aretha Franklin\n\n## Party\nSeptember - Earth, Wind & Fire\nValerie - Amy Winehouse\nMr. Brightside - The Killers\nUptown Funk - Bruno Mars\nDancing Queen - ABBA\nShut Up and Dance - Walk the Moon\nDon\'t Stop Me Now - Queen\nShout - The Isley Brothers';
+function started(){ trackOnce('tool-start'); if(!S.firstDay){ S.firstDay = isoToday(); save(); } }
+/* "made" = a list of 10+ songs; the pass-on link counts only then (a scanner or a curious click never gets this far) */
+function listMade(){ return M().songs.length >= 10; }
+function creditPass(){
+  if(PENDING_S && !SELFTEST && !ONCE['s-' + PENDING_S] && listMade()){
+    ONCE['s-' + PENDING_S] = 1; track('via-' + PENDING_S + '-s');
+    var sh = lsGet('sp.shared', []); if(!Array.isArray(sh)) sh = []; if(sh.indexOf(PENDING_S) < 0){ sh.push(PENDING_S); lsSet('sp.shared', sh.slice(-20)); }
+    try{ localStorage.removeItem('sp.pendS'); }catch(e){}
+    PENDING_S = '';
+  }
+}
+function edited(){ started(); M().ed = Date.now(); if(listMade()){ trackOnce('list-made'); creditPass(); } save(); }
+
+function renderMenuTabs(){
+  var el = $('menuTabs');
+  if(S.menus.length < 2 && !isPro()){ el.hidden = false; el.innerHTML = '<button class="chip pro" data-act="newmenu">+ Another list (e.g. ceremony)</button>'; return; }
+  el.hidden = false;
+  el.innerHTML = S.menus.map(function(m, i){ return '<button class="chip" data-act="menu" data-id="' + m.id + '" aria-pressed="' + (m.id === S.cur) + '">' + esc(m.act || ('List ' + (i + 1))) + (m.kind === 'ceremony' ? ' · ceremony' : '') + '</button>'; }).join('') +
+    '<button class="chip' + (isPro() ? '' : ' pro') + '" data-act="newmenu">+ Another list</button>' + (S.menus.length > 1 ? '<button class="chip" data-act="delmenu">Delete this list</button>' : '');
+}
+function renderEditor(){
+  var m = M();
+  $('songText').value = Object.prototype.hasOwnProperty.call(S.raw, m.id) ? S.raw[m.id] : SP.songsToText(m.songs);
+  $('actName').value = m.act; $('actMail').value = m.mail; $('kind').value = m.kind; $('intro').value = m.intro;
+  $('mustMax').value = m.mustMax; $('dontMax').value = m.dontMax; $('own').checked = m.own; $('ownNote').value = m.ownNote; $('ownNote').disabled = !m.own;
+  renderParsed(); renderMoms();
+}
+var PARSE_INFO = {skipped:0, capped:false};
+function renderParsed(){
+  var m = M(), n = m.songs.length, secs = SP.sections(m.songs).filter(Boolean).length;
+  $('songCount').textContent = n ? n + ' song' + (n === 1 ? '' : 's') + (secs ? ' in ' + secs + ' section' + (secs === 1 ? '' : 's') : '') + (PARSE_INFO.skipped ? ' · ' + PARSE_INFO.skipped + ' repeated or header line' + (PARSE_INFO.skipped === 1 ? '' : 's') + ' left out' : '') + (PARSE_INFO.capped ? ' · stopped at ' + SP.MAX_SONGS : '') : 'No songs yet.';
+  if(!n){ $('parsed').innerHTML = '<p class="empty">Paste your list on the left. You\'ll see here exactly what your couple will see.</p>'; return; }
+  var html = '<table><thead><tr><th>Song</th><th>Artist</th></tr></thead><tbody>', sec = null;
+  m.songs.forEach(function(s){ var g = s.g || ''; if(g !== sec){ sec = g; if(g) html += '<tr class="sec"><td colspan="2">' + esc(g) + '</td></tr>'; } html += '<tr><td>' + esc(s.t) + (s.u ? ' <a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">listen</a>' : '') + '</td><td>' + esc(s.a || '') + '</td></tr>'; });
+  $('parsed').innerHTML = html + '</tbody></table>';
+}
+function renderMoms(){
+  var m = M();
+  $('moms').innerHTML = m.moments.length ? m.moments.map(function(x, i){ return '<div class="m"><input type="text" maxlength="60" data-mom="' + i + '" value="' + esc(x) + '" aria-label="Moment ' + (i + 1) + '"><button class="x" data-act="delmom" data-i="' + i + '" aria-label="Remove ' + esc(x) + '">×</button></div>'; }).join('') : '<p>No moments: the couple only ticks songs.</p>';
+}
+var parseT = 0;
+function onSongText(){
+  clearTimeout(parseT);
+  parseT = setTimeout(function(){
+    var m = M(), r = SP.parseList($('songText').value); PARSE_INFO = r;
+    m.songs = r.songs; S.raw[m.id] = $('songText').value.slice(0, 200000); edited(); renderParsed();
+  }, 250);
+}
+function menuForLink(){
+  var m = SP.cleanMenu(JSON.parse(JSON.stringify(M())));
+  m.src = SELFTEST ? SRC : (ownCode() || (OWN_RE.test(SRC) ? SRC : ''));   // the letter this musician came from, so the couple's use counts for it
+  return m;
+}
+function menuLink(){ return SP.pack(SP.menuWire(menuForLink())).then(function(s){ return SITE + '#m=' + s; }); }
+function checkReady(){
+  var m = M();
+  if(!m.songs.length){ say('Paste your song list first.'); $('songText').focus(); return false; }
+  if(!m.act){ say('Add your band or act name, so the couple knows whose list it is.'); $('actName').focus(); return false; }
+  return true;
+}
+function sentMenu(how){
+  started(); track('menu-' + how);
+  if(listMade()){ trackOnce('menu-sent'); S.used = true; save(); }
+}
+function linkNote(L){ return L.length > 7000 ? ' It\'s a long link (' + L.length.toLocaleString('en-US') + ' characters) because your whole list is inside it: fine in email and texts, but if a chat app cuts it off, send it by email.' : ''; }
+function doMenuLink(how){
+  if(!checkReady()) return;
+  menuLink().then(function(L){
+    if(how === 'copy'){ copyText(L).then(function(ok){ $('menuMsg').innerHTML = ok ? '<b>Copied.</b> Paste it into your email or text to the couple.' + esc(linkNote(L)) : '<span class="err">Couldn\'t copy. Select and copy this link:</span><br><input readonly value="' + esc(L) + '">'; }); sentMenu('copy'); }
+    else if(how === 'mail'){
+      var m = M(), body = 'Hi! Here is our song list for your wedding. Tick what you\'d love to hear, what can wait, and what we should never play, and pick a song for each moment. Then press "Send" and your picks come straight back to us.\n\n' + L + '\n\n' + (m.act || '');
+      sentMenu('mail'); location.href = 'mailto:?subject=' + encodeURIComponent('Pick your songs' + (m.act ? ' for ' + m.act : '')) + '&body=' + encodeURIComponent(body);
+      $('menuMsg').innerHTML = 'Your email app should open with the link inside.' + esc(linkNote(L));
+    }
+    else if(how === 'share'){ sentMenu('share'); navigator.share({title:'Pick your songs', text:'Our song list for your wedding: tick your picks and send them back.', url:L}).catch(function(){}); }
+  }, function(){ $('menuMsg').innerHTML = '<span class="err">This browser couldn\'t make the link. Try Chrome, Safari or Firefox.</span>'; });
+}
+function renderWeddings(){
+  var list = S.weddings.slice().sort(function(a, b){ return (a.r.date || '9999') < (b.r.date || '9999') ? -1 : (a.r.date || '9999') > (b.r.date || '9999') ? 1 : b.saved - a.saved; });
+  $('wedList').innerHTML = list.length ? list.map(function(w){
+    var r = w.r;
+    return '<div class="wed"><div><div class="who">' + esc(r.names || 'A couple') + '</div><div>' + esc([SP.dateText(r.date), r.venue].filter(Boolean).join(' · ')) + '</div><div style="font-size:15px"><span class="st must">' + r.must.length + ' must</span> <span class="st maybe">' + r.maybe.length + ' if time</span> <span class="st dont">' + r.dont.length + ' don\'t</span>' + (w.prev.length ? ' · sent ' + (w.prev.length + 1) + ' times' : '') + '</div></div>' +
+      '<div class="row" style="gap:6px"><button class="btn small" data-act="openwed" data-rid="' + r.rid + '">Open</button><button class="x" data-act="delwed" data-rid="' + r.rid + '" aria-label="Remove ' + esc(r.names || 'this wedding') + '">×</button></div></div>';
+  }).join('') + (isPro() ? '' : '<p style="margin-top:8px;font-size:15px">Free keeps ' + FREE_WED + ' weddings at a time (' + Math.min(S.weddings.length, FREE_WED) + ' kept). Their links still open any time.</p>') : '<p>No couples yet. Their picks show up here once you open the link they send.</p>';
+}
+function wedByRid(rid){ var f = null; S.weddings.forEach(function(w){ if(w.r.rid === rid) f = w; }); return f; }
+
+/* ---------- Pro ---------- */
+function affCode(){
+  var a = ''; try{ a = (new URLSearchParams(location.search).get('a') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    if(a) lsSet('sp.aff', {a:a, t:Date.now()}); else { var s = lsGet('sp.aff', null); if(s && s.a && Date.now() - s.t < 60 * 864e5) a = String(s.a).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40); } }catch(e){}
+  return a;
+}
+function renderPro(){
+  var a = affCode();
+  $('buyLink').href = a ? CHECKOUT_PLAN + '?a=' + encodeURIComponent(a) : CHECKOUT_HOME; $('buyLink').textContent = 'Get Pro for ' + PRICE;
+  $('buyYear').href = a ? CHECKOUT_YEAR_PLAN + '?a=' + encodeURIComponent(a) : CHECKOUT_YEAR; $('buyYear').textContent = 'Get Pro for ' + PRICE_YEAR + '/yr';
+  $('priceOnce').textContent = PRICE; $('priceYear').textContent = PRICE_YEAR; $('freeN').textContent = FREE_WED;
+  if(isPro()){
+    $('proBuy').hidden = true;
+    $('proState').innerHTML = '<p class="ok">Pro is on for this browser' + (PRO.email ? ' (' + esc(PRO.email) + ')' : '') + '. Thank you.</p><p>On another device, enter the same email or code there.</p>';
+  } else {
+    $('proBuy').hidden = false;
+    $('proState').innerHTML = BOUGHT ? '<p class="ok">Thanks for buying! Enter the email you paid with to unlock.</p>' : '';
+  }
+  $('btnCsv').classList.toggle('pro', !isPro());
+  renderMenuTabs();
+}
+function proGate(why){ track('pro-limit'); say(why + ' is part of Pro (' + PRICE + ' once or ' + PRICE_YEAR + ' a year).'); if(!$('bandView').hidden) $('proSec').scrollIntoView({behavior:'smooth'}); }
+function sha256hex(s){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); }); }
+var BOUGHT = /[?&](bought=1|checkout_status=success)(&|$)/.test(location.search);
+var unlocking = false;
+function unlock(){
+  var v = $('proKey').value.trim(), msg = $('proMsg');
+  if(unlocking) return;
+  if(!v){ msg.innerHTML = '<span class="err">Type the email you paid with, or your gift code.</span>'; return; }
+  if(v.indexOf('@') < 0){
+    if(!window.crypto || !crypto.subtle){ msg.innerHTML = '<span class="err">This browser can\'t check codes. Try another browser.</span>'; return; }
+    unlocking = true; msg.textContent = 'Checking…';
+    sha256hex(v.toUpperCase().replace(/\s+/g, '')).then(function(hx){ return giftAsk(hx).then(function(ok){ return [hx, ok]; }); }).then(function(x){
+      unlocking = false;
+      if(x[1]){ PRO = {gift:x[0].slice(0, 12)}; lsSet(PROKEY, PRO); track('pro-gift'); track('gift-' + x[0].slice(0, 8)); msg.textContent = ''; renderPro(); renderWeddings(); say('Pro unlocked. Enjoy!'); }
+      else msg.innerHTML = '<span class="err">That code didn\'t match. Check the email it came in, or use the email you paid with.</span>';
+    }, function(){ unlocking = false; msg.innerHTML = '<span class="err">Couldn\'t check that code right now. It may be fine: wait a few minutes and try again.</span>'; });
+    return;
+  }
+  unlocking = true; msg.textContent = 'Checking…';
+  fetch(VERIFY_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({app:APP_KEY, email:v})})
+    .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function(j){
+      unlocking = false;
+      if(j && j.ok && j.valid){ PRO = {email:v.toLowerCase(), t:Date.now()}; lsSet(PROKEY, PRO); track('pro-unlocked'); msg.textContent = ''; renderPro(); renderWeddings(); say('Pro unlocked. Thank you!'); }
+      else if(j && j.ok){ track('pro-notfound'); msg.innerHTML = '<span class="err">No purchase found for that email. Use the email you typed at checkout. Just paid? Wait a minute and try again.</span>'; }
+      else throw new Error('bad reply');
+    }).catch(function(){ unlocking = false; msg.innerHTML = '<span class="err">Couldn\'t reach the checker right now. Check your connection, or wait a few minutes and try again.</span>'; });
+}
+function recheck(){
+  if(!PRO.email || (PRO.t && Date.now() - PRO.t < 30 * 864e5)) return;
+  fetch(VERIFY_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({app:APP_KEY, email:PRO.email})})
+    .then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      if(!j || !j.ok) return;
+      if(j.valid){ PRO.t = Date.now(); lsSet(PROKEY, PRO); }
+      else { PRO = {}; try{ localStorage.removeItem(PROKEY); }catch(e){} track('pro-lapsed'); renderPro(); $('proMsg').innerHTML = '<span class="err">Your Pro year has ended. Renew below; your weddings are still here.</span>'; }
+    }).catch(function(){});
+}
+var buying = false;
+window.addEventListener('pageshow', function(){ buying = false; });
+function buyClick(e, a, kind){
+  if(e.ctrlKey || e.metaKey || e.shiftKey){ track('buy-click'); track('buy-' + kind); return; }
+  e.preventDefault(); if(buying) return; buying = true;
+  var url = a.href, names = SELFTEST ? ['buy-click.' + SRC, 'buy-' + kind + '.' + SRC] : (SRC ? ['buy-click.' + SRC, 'buy-click', 'buy-' + kind] : ['buy-click', 'buy-' + kind]);
+  var gc = window.goatcounter && window.goatcounter.count && !SKIP;
+  function hit(n){ try{ window.goatcounter.count({path:n, title:n, event:true}); }catch(err){} }
+  if(gc) names.forEach(function(n, i){ setTimeout(function(){ hit(n); }, i * 450); });
+  setTimeout(function(){ location.href = url; }, gc ? names.length * 450 : 150);
+  setTimeout(function(){ buying = false; }, 3000);
+}
+['buyLink', 'buyYear'].forEach(function(id){ $(id).addEventListener('auxclick', function(e){ if(e.button === 1){ track('buy-click'); track('buy-' + (id === 'buyYear' ? 'year' : 'once')); } }); });
+
+function backup(){ downloadFile('setlist-picks-backup-' + isoToday() + '.json', JSON.stringify({app:'setlist-picks', saved:Date.now(), state:S}), 'application/json'); track('backup'); }
+function restore(file){
+  var fr = new FileReader();
+  fr.onload = function(){
+    try{
+      var j = JSON.parse(fr.result); if(!j || j.app !== 'setlist-picks' || !j.state || j.state.v !== 1) throw new Error('not ours');
+      lsSet(KEY, j.state); S = load(); save(); renderEditor(); renderWeddings(); renderMenuTabs(); track('restore'); say('Backup restored: ' + S.menus.length + ' list(s), ' + S.weddings.length + ' wedding(s).');
+    }catch(e){ say('That file isn\'t a Setlist Picks backup.'); }
+  };
+  fr.readAsText(file);
+}
+
+/* =====================================================================================
+   COUPLE SIDE
+   ===================================================================================== */
+var CM = null, CP = null, PREVIEW = false, FILTER = {q:'', sec:'*', show:'all'};
+function pickKey(){ return 'sp.p.' + CM.id; }
+function savePicks(){ lsSet(pickKey(), CP); }
+function openMenu(m){
+  CM = m; PREVIEW = S.menus.some(function(x){ return x.id === m.id; });
+  CP = SP.cleanPicks(lsGet(pickKey(), null), m) || SP.blankPicks(m);
+  $('bandView').hidden = true; $('coupleView').hidden = false;
+  document.title = (m.act ? m.act + ': ' : '') + 'pick your wedding songs';
+  $('previewNote').hidden = !PREVIEW;
+  $('cAct').textContent = m.act ? m.act : 'Pick your songs';
+  $('cIntro').textContent = m.intro || 'Tick what you\'d love to hear, what can wait, and what we should never play. Then pick a song for each moment and send it back.';
+  $('btnGoSend').textContent = 'Send to ' + (m.act || 'the band');
+  $('cNames').value = CP.names; $('cDate').value = CP.date; $('cVenue').value = CP.venue; $('cNotes').value = CP.notes;
+  var rule = [];
+  if(m.mustMax) rule.push('Up to <b>' + m.mustMax + '</b> must-plays');
+  if(m.dontMax) rule.push('up to <b>' + m.dontMax + '</b> don\'t-plays');
+  $('cRule').innerHTML = (rule.length ? rule.join(', ') + '. ' : '') + '<span class="st must">Must play</span> = please make sure. <span class="st maybe">If there\'s time</span> = we\'d love it. <span class="st dont">Don\'t</span> = never, please. Leave the rest to ' + esc(m.act || 'the band') + '.';
+  var secs = SP.sections(m.songs);
+  $('cSec').innerHTML = '<option value="*">All sections</option>' + secs.filter(Boolean).map(function(g){ return '<option>' + esc(g) + '</option>'; }).join('');
+  $('cSec').hidden = secs.filter(Boolean).length < 2;
+  $('momSec').hidden = !m.moments.length;
+  $('extraSec').hidden = !m.own;
+  $('cOwnNote').textContent = m.ownNote || 'Ask for a song that isn\'t on the list, or name one you never want to hear.';
+  renderCouple();
+  if(PREVIEW){ trackOnce('preview-open'); }
+  else if(onceKey('co-' + m.id)) trackFor('couple-open', m.src, true);
+}
+function renderCounts(){
+  var c = SP.counts(CP), m = CM;
+  $('cCounts').innerHTML = '<span class="st must">' + c.must + (m.mustMax ? ' / ' + m.mustMax : '') + ' must</span><span class="st maybe">' + c.maybe + ' if time</span><span class="st dont">' + c.dont + (m.dontMax ? ' / ' + m.dontMax : '') + ' don\'t</span>';
+  var shows = [['all', 'All'], ['must', 'Must (' + c.must + ')'], ['maybe', 'If time (' + c.maybe + ')'], ['dont', 'Don\'t (' + c.dont + ')'], ['none', 'Not picked']];
+  $('cShow').innerHTML = shows.map(function(s){ return '<button class="chip" data-show="' + s[0] + '" aria-pressed="' + (FILTER.show === s[0]) + '">' + s[1] + '</button>'; }).join('');
+}
+function songVisible(s, k){
+  var st = CP.st[k] || '';
+  if(FILTER.show === 'none' ? st : FILTER.show !== 'all' && st !== FILTER.show) return false;
+  if(FILTER.sec !== '*' && (s.g || '') !== FILTER.sec) return false;
+  if(FILTER.q){ var hay = (s.t + ' ' + (s.a || '') + ' ' + (s.g || '')).toLowerCase(); if(FILTER.q.split(/\s+/).some(function(w){ return w && hay.indexOf(w) < 0; })) return false; }
+  return true;
+}
+var LABEL = {must:'Must', maybe:'If time', dont:'Don\'t'};
+function songRow(s, k){
+  var st = CP.st[k] || '';
+  return '<div class="song ' + st + '" data-k="' + k + '"><div><div class="t">' + esc(s.t) + (s.u ? '<a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">listen</a>' : '') + '</div>' + (s.a ? '<div class="a">' + esc(s.a) + '</div>' : '') + '</div>' +
+    '<div class="tri" role="group" aria-label="' + esc(s.t) + '">' + ['must', 'maybe', 'dont'].map(function(x){ return '<button data-s="' + x + '" aria-pressed="' + (st === x) + '">' + LABEL[x] + '</button>'; }).join('') + '</div></div>';
+}
+function renderSongs(){
+  var html = '', sec = null, shown = 0;
+  CM.songs.forEach(function(s){
+    var k = SP.songKey(s); if(!songVisible(s, k)) return;
+    var g = s.g || ''; if(g !== sec){ sec = g; if(g) html += '<h3>' + esc(g) + '</h3>'; }
+    html += songRow(s, k); shown++;
+  });
+  $('cSongs').innerHTML = shown ? html : '<p class="empty">No songs match. ' + (FILTER.q ? 'Try fewer letters, or add it under "Songs that aren\'t on the list".' : '') + '</p>';
+}
+function momOptions(sel){
+  var html = '<option value="">Leave it to ' + esc(CM.act || 'the band') + '</option>', sec = null, open = false;
+  CM.songs.forEach(function(s){ var g = s.g || ''; if(g !== sec){ if(open) html += '</optgroup>'; sec = g; open = !!g; if(g) html += '<optgroup label="' + esc(g) + '">'; } var k = SP.songKey(s); html += '<option value="' + k + '"' + (sel === k ? ' selected' : '') + '>' + esc(s.t + (s.a ? ' · ' + s.a : '')) + '</option>'; });
+  if(open) html += '</optgroup>';
+  if(CM.own) html += '<option value="__own"' + (sel === '__own' ? ' selected' : '') + '>Something not on the list…</option>';
+  return html;
+}
+function renderMomsC(){
+  $('cMoms').innerHTML = CM.moments.map(function(name, i){
+    var x = CP.mom[name] || null, sel = x ? (x.k ? x.k : '__own') : '';
+    return '<div class="momrow"><label for="mo' + i + '">' + esc(name) + '</label><div><select id="mo' + i + '" data-mi="' + i + '">' + momOptions(sel) + '</select>' +
+      (sel === '__own' ? '<div class="own"><input type="text" maxlength="120" data-mt="' + i + '" placeholder="Song" value="' + esc(x.t || '') + '" aria-label="Song for ' + esc(name) + '"><input type="text" maxlength="80" data-ma="' + i + '" placeholder="Artist" value="' + esc(x.a || '') + '" aria-label="Artist for ' + esc(name) + '"></div>' : '') + '</div></div>';
+  }).join('');
+}
+function renderExtras(){
+  $('cExtras').innerHTML = CP.extra.map(function(e, i){
+    return '<div class="extra"><input type="text" maxlength="120" data-et="' + i + '" value="' + esc(e.t) + '" placeholder="Song" aria-label="Song"><input type="text" maxlength="80" data-ea="' + i + '" value="' + esc(e.a) + '" placeholder="Artist" aria-label="Artist">' +
+      '<select data-ew="' + i + '" aria-label="Play or not"><option value="must"' + (e.w === 'must' ? ' selected' : '') + '>Please play</option><option value="dont"' + (e.w === 'dont' ? ' selected' : '') + '>Please don\'t</option></select>' +
+      '<input type="text" maxlength="160" data-en="' + i + '" value="' + esc(e.n) + '" placeholder="Note (e.g. our song from college)" aria-label="Note"><button class="x" data-act="delextra" data-i="' + i + '" aria-label="Remove">×</button></div>';
+  }).join('');
+}
+function renderCouple(){ renderCounts(); renderSongs(); renderMomsC(); renderExtras(); }
+function coupleTouched(what){
+  CP.sent = CP.sent || 0; savePicks();
+  if(PREVIEW) return;
+  if(what === 'pick' && onceKey('cp-' + CM.id)) trackFor('couple-pick', CM.src);
+  if(what === 'moment' && onceKey('cm-' + CM.id)) trackFor('couple-moment', CM.src);
+}
+function setState(k, s){
+  var cur = CP.st[k] || '', next = cur === s ? '' : s, c = SP.counts(CP);
+  if(next === 'must' && CM.mustMax && c.must >= CM.mustMax){ say((CM.act || 'The band') + ' asked for at most ' + CM.mustMax + ' must-plays. Move one to "If time" first.'); return; }
+  if(next === 'dont' && CM.dontMax && c.dont >= CM.dontMax){ say((CM.act || 'The band') + ' asked for at most ' + CM.dontMax + ' don\'t-plays.'); return; }
+  if(next) CP.st[k] = next; else delete CP.st[k];
+  coupleTouched('pick');
+  var row = document.querySelector('.song[data-k="' + k + '"]'), s0 = null;
+  CM.songs.forEach(function(x){ if(SP.songKey(x) === k) s0 = x; });
+  if(row && s0){ if(FILTER.show !== 'all' && !songVisible(s0, k)) row.remove(); else row.outerHTML = songRow(s0, k); }
+  renderCounts();
+}
+function replyLink(){ return SP.pack(SP.buildReply(CM, CP)).then(function(s){ return SITE + '#r=' + s; }); }
+var REPLY_URL = '';
+function makeReply(){
+  if(!CP.names){ say('Add your names first, so ' + (CM.act || 'the band') + ' knows whose picks these are.'); $('cNames').focus(); return; }
+  var c = SP.counts(CP);
+  if(!c.must && !c.maybe && !c.dont && !Object.keys(CP.mom).length && !CP.extra.length && !CP.notes){ say('Tick a few songs first.'); return; }
+  replyLink().then(function(L){
+    REPLY_URL = L; CP.sent = Date.now(); savePicks();
+    var mine = lsGet('sp.mine', []); if(!Array.isArray(mine)) mine = []; if(mine.indexOf(CP.rid) < 0){ mine.push(CP.rid); lsSet('sp.mine', mine.slice(-50)); }
+    $('replyOut').hidden = false;
+    var subj = 'Our song picks' + (CP.names ? ': ' + CP.names : '') + (CP.date ? ' (' + SP.dateText(CP.date) + ')' : '');
+    $('btnMailReply').href = 'mailto:' + (CM.mail ? encodeURIComponent(CM.mail).replace(/%40/g, '@') : '') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent('Hi ' + (CM.act || '') + ',\n\nHere are our song picks. Open the link to see them as your setlist:\n\n' + L + '\n\n' + CP.names);
+    $('btnMailReply').textContent = CM.mail ? 'Email it to ' + (CM.act || 'the band') : 'Email it';
+    $('btnShareReply').hidden = !canShare();
+    if(!PREVIEW && onceKey('cs-' + CP.rid + '-' + Math.floor(Date.now() / 6e4))) trackFor('couple-sent', CM.src, true);
+    $('replyOut').scrollIntoView({behavior:'smooth', block:'center'});
+  }, function(){ say('This browser couldn\'t make the link. Try Chrome, Safari or Firefox, or print your picks.'); });
+}
+
+/* =====================================================================================
+   THE REPLY (the night's setlist)
+   ===================================================================================== */
+var R = null;
+function sheetHtml(r){
+  var li = function(a){ return a.length ? '<ol>' + a.map(function(x){ return '<li>' + songLabel(x) + '</li>'; }).join('') + '</ol>' : '<p>None.</p>'; };
+  var h = '';
+  if(r.mom.length) h += '<div class="panel" style="grid-column:1/-1"><h3>Moments</h3><table class="momt" style="width:100%;border-collapse:collapse">' + r.mom.map(function(x){ return '<tr><td>' + esc(x[0]) + '</td><td>' + (x[1] ? songLabel([x[1], x[2]]) + (x[3] ? '' : ' <span class="st dont" style="background:#fbe7b8;color:var(--must)">not on your list</span>') : '<i>Left to you</i>') + '</td></tr>'; }).join('') + '</table></div>';
+  h += '<div class="panel"><h3>Must play <span class="st must">' + r.must.length + '</span></h3>' + li(r.must) + '</div>';
+  h += '<div class="panel dontp"><h3>Do not play <span class="st dont">' + r.dont.length + '</span></h3>' + li(r.dont) + '</div>';
+  h += '<div class="panel"><h3>If there\'s time <span class="st maybe">' + r.maybe.length + '</span></h3>' + li(r.maybe) + '</div>';
+  if(r.extra.length) h += '<div class="panel"><h3>Not on your list</h3><ul>' + r.extra.map(function(x){ return '<li>' + (x[3] === 'dont' ? '<span class="st dont">Don\'t</span> ' : '<span class="st must">Play</span> ') + songLabel([x[0], x[1]]) + (x[2] ? ' (' + esc(x[2]) + ')' : '') + '</li>'; }).join('') + '</ul></div>';
+  if(r.notes) h += '<div class="panel" style="grid-column:1/-1"><h3>Their notes</h3><p style="white-space:pre-line">' + esc(r.notes) + '</p></div>';
+  return h;
+}
+function changesHtml(d){
+  var L = {must:'Must play', maybe:'If there\'s time', dont:'Do not play', extra:'Not on your list', mom:'Moment', notes:''};
+  return '<ul class="chg">' + d.map(function(x){ return '<li class="' + (x.op === '+' ? 'add' : x.op === '-' ? 'del' : 'mod') + '">' + (x.op === '+' ? 'Added to ' : x.op === '-' ? 'Taken off ' : '') + (L[x.k] && x.op !== '~' ? '<b>' + L[x.k] + '</b>: ' : '') + esc(x.s) + (x.was ? ' (was ' + esc(x.was) + ')' : '') + '</li>'; }).join('') + '</ul>';
+}
+function keepWedding(r, auto){
+  var w = wedByRid(r.rid);
+  if(w){
+    if(w.r.at === r.at) return 'same';
+    if((r.at || 0) < (w.r.at || 0)) return 'older';
+    w.prev.push(w.r); w.prev = w.prev.slice(-5); w.r = r; w.saved = Date.now(); save(); return 'updated';
+  }
+  if(!isPro() && S.weddings.length >= FREE_WED){ if(!auto) proGate('Keeping more than ' + FREE_WED + ' weddings'); return 'full'; }
+  S.weddings.push({r:r, saved:Date.now(), prev:[]}); save(); trackOnce('wedding-saved'); return 'new';
+}
+function openReply(r, fromLink){
+  R = r;
+  $('bandView').hidden = true; $('coupleView').hidden = true; $('sheetView').hidden = false;
+  document.title = (r.names || 'Wedding') + ': setlist picks';
+  $('sAct').textContent = (r.act ? r.act + ' · ' : '') + 'Song picks';
+  $('sNames').textContent = r.names || 'A couple';
+  $('sWhen').textContent = [SP.dateText(r.date), r.venue].filter(Boolean).join(' · ') + (r.at ? (r.date || r.venue ? ' · ' : '') + 'sent ' + new Date(r.at).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : '');
+  $('sBody').innerHTML = sheetHtml(r);
+  var mine = lsGet('sp.mine', []), self = Array.isArray(mine) && mine.indexOf(r.rid) >= 0, notice = '', chg = '';
+  $('btnSaveWed').hidden = true; $('btnBackHome').hidden = self;
+  if(self){
+    notice = '<p class="note">This is what ' + esc(r.act || 'the band') + ' sees when they open your link. To change your picks, go back to their song list link on this phone.</p>';
+    if(fromLink && onceKey('rs-' + r.rid + '-' + r.at)) trackFor('reply-self', r.src);
+  } else {
+    var w = wedByRid(r.rid), prior = w ? w.r : null, res = keepWedding(r, true);
+    if(fromLink && onceKey('ro-' + r.rid + '-' + r.at)){
+      trackFor(prior ? 'reply-again' : 'reply-open', r.src, true);
+    }
+    if(res === 'full'){ notice = '<p class="note">Free keeps ' + FREE_WED + ' weddings at a time, so this one isn\'t kept yet. Its link still opens any time, or remove an older wedding.</p>'; $('btnSaveWed').hidden = false; }
+    else if(res === 'new') notice = '<p class="note ok">Kept with your weddings. Print it, or copy it as text for the band chat.</p>';
+    else if(res === 'older') notice = '<p class="note warn">You already have a newer send from this couple. This is an older one.</p>';
+    if(prior && res === 'updated'){
+      var d = SP.diff(prior, r);
+      if(d.length){
+        if(isPro()){ chg = '<div class="panel" style="margin-bottom:16px"><h3>What changed since their last send</h3>' + changesHtml(d) + '</div>'; trackOnce('diff-shown'); }
+        else chg = '<div class="panel" style="margin-bottom:16px"><h3>They changed ' + d.length + ' thing' + (d.length === 1 ? '' : 's') + ' since their last send</h3><p>Pro lists exactly which songs they added, dropped or moved. <a href="./#proSec">See Pro</a></p></div>';
+      } else notice = '<p class="note">Same picks as their last send.</p>';
+    }
+    var cur = S.menus.filter(function(m){ return m.id === r.mid; })[0];
+    if(cur && cur.songs.length && SP.menuSig(cur) !== r.sig) notice += '<p class="note">Your song list has changed since this couple\'s link was made. Their picks are shown as they made them.</p>';
+  }
+  $('sNotice').innerHTML = notice; $('sChanges').innerHTML = chg;
+  window.scrollTo(0, 0);
+}
+function printReply(r){
+  var nm = function(x){ return esc(x[0]) + (x[1] ? ' · ' + esc(x[1]) : ''); };
+  var h = '<h1>' + esc(r.names || 'Wedding') + '</h1><p class="sub">' + esc([SP.dateText(r.date), r.venue, r.act].filter(Boolean).join(' · ')) + '</p>';
+  if(r.mom.length) h += '<h2>Moments</h2><table>' + r.mom.map(function(x){ return '<tr><td style="width:34%"><b>' + esc(x[0]) + '</b></td><td>' + (x[1] ? nm([x[1], x[2]]) + (x[3] ? '' : ' (not on our list)') : '—') + '</td></tr>'; }).join('') + '</table>';
+  h += '<h2>Do not play (' + r.dont.length + ')</h2><div class="cols">' + (r.dont.map(function(x){ return '<div class="dont">✕ ' + nm(x) + '</div>'; }).join('') || '<div>None</div>') + r.extra.filter(function(x){ return x[3] === 'dont'; }).map(function(x){ return '<div class="dont">✕ ' + nm(x) + '</div>'; }).join('') + '</div>';
+  h += '<h2>Must play (' + r.must.length + ')</h2><div class="cols">' + (r.must.map(function(x){ return '<div>★ ' + nm(x) + '</div>'; }).join('') || '<div>None</div>') + '</div>';
+  h += '<h2>If there\'s time (' + r.maybe.length + ')</h2><div class="cols">' + (r.maybe.map(function(x){ return '<div>○ ' + nm(x) + '</div>'; }).join('') || '<div>None</div>') + '</div>';
+  var ex = r.extra.filter(function(x){ return x[3] !== 'dont'; });
+  if(ex.length) h += '<h2>Requests not on our list</h2>' + ex.map(function(x){ return '<div>+ ' + nm(x) + (x[2] ? ' (' + esc(x[2]) + ')' : '') + '</div>'; }).join('');
+  if(r.notes) h += '<h2>Notes</h2><div style="white-space:pre-line">' + esc(r.notes) + '</div>';
+  h += '<p class="foot">Setlist Picks · samsbench.com/setlist-picks</p>';
+  $('printArea').innerHTML = h; window.print();
+}
+
+/* ---------- routing ---------- */
+function route(){
+  var h = location.hash || '';
+  var m = h.match(/^#m=(.+)$/), r = h.match(/^#r=(.+)$/);
+  if(m){ SP.unpack(decodeURIComponent(m[1])).then(function(w){ var menu = SP.menuUnwire(w); if(!menu || !menu.songs.length) throw new Error('empty'); openMenu(menu); }).catch(function(){ badLink('song list'); }); return; }
+  if(r){ SP.unpack(decodeURIComponent(r[1])).then(function(x){ var rr = SP.cleanReply(x); if(!rr) throw new Error('bad'); openReply(rr, true); }).catch(function(){ badLink('picks'); }); return; }
+  showHome();
+}
+function badLink(what){
+  showHome();
+  $('menuMsg').innerHTML = '';
+  say('That ' + what + ' link looks cut off or damaged. Ask for it again, or copy the whole link (it\'s long).');
+}
+function showHome(){ $('bandView').hidden = false; $('coupleView').hidden = true; $('sheetView').hidden = true; document.title = 'Setlist Picks: your song list, as a menu your couple ticks'; }
+function goHome(){ try{ history.pushState(null, '', location.pathname + location.search); }catch(e){ location.hash = ''; } showHome(); renderEditor(); renderWeddings(); renderMenuTabs(); window.scrollTo(0, 0); }
+
+/* ---------- events ---------- */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('button,a'); if(!t) return;
+  var act = t.getAttribute('data-act');
+  if(t.id === 'buyLink'){ buyClick(e, t, 'once'); return; }
+  if(t.id === 'buyYear'){ buyClick(e, t, 'year'); return; }
+  if(t.id === 'btnUnlock'){ unlock(); return; }
+  if(t.id === 'btnSample'){ if($('songText').value.trim() && !confirm('Replace what you pasted with the sample list?')) return; $('songText').value = SAMPLE; if(!M().act){ M().act = 'The Velvet Hour'; $('actName').value = M().act; } track('sample'); onSongText(); return; }
+  if(t.id === 'btnAddMom'){ var m = M(); if(m.moments.length >= 16) return; m.moments.push(''); edited(); renderMoms(); var ins = document.querySelectorAll('[data-mom]'); if(ins.length) ins[ins.length - 1].focus(); return; }
+  if(t.id === 'btnResetMom'){ var m2 = M(); m2.moments = SP.PRESETS[m2.kind].slice(); edited(); renderMoms(); return; }
+  if(act === 'delmom'){ M().moments.splice(+t.getAttribute('data-i'), 1); edited(); renderMoms(); return; }
+  if(t.id === 'btnCopyMenu'){ doMenuLink('copy'); return; }
+  if(t.id === 'btnMailMenu'){ doMenuLink('mail'); return; }
+  if(t.id === 'btnShareMenu'){ doMenuLink('share'); return; }
+  if(t.id === 'btnPreview'){ e.preventDefault(); if(!checkReady()) return; var w = window.open('', '_blank'); menuLink().then(function(L){ if(w) w.location.href = L; else location.href = L; }); return; }
+  if(t.id === 'btnOpenReply'){ var v = $('pasteReply').value.trim(), mm = v.match(/#r=([A-Za-z0-9_%-]+)/); if(!mm){ say('That isn\'t a couple\'s link. It should have #r= in it.'); return; } location.hash = 'r=' + mm[1]; return; }
+  if(act === 'openwed'){ var wd = wedByRid(t.getAttribute('data-rid')); if(wd){ try{ history.pushState(null, '', location.pathname + location.search + '#w'); }catch(err){} openReply(wd.r, false); } return; }
+  if(act === 'delwed'){ var rid = t.getAttribute('data-rid'), wd2 = wedByRid(rid); if(wd2 && confirm('Remove ' + (wd2.r.names || 'this wedding') + '? Their link still opens it again.')){ S.weddings = S.weddings.filter(function(x){ return x.r.rid !== rid; }); save(); renderWeddings(); } return; }
+  if(t.id === 'btnCsv'){ if(!isPro()){ proGate('The season spreadsheet'); return; } if(!S.weddings.length){ say('No weddings yet.'); return; } downloadFile('setlist-picks-weddings-' + isoToday() + '.csv', SP.weddingsCsv(S.weddings), 'text/csv'); track('csv'); return; }
+  if(t.id === 'btnBackup'){ backup(); return; }
+  if(t.id === 'btnRestore'){ $('restoreFile').click(); return; }
+  if(t.id === 'btnShare'){ var L2 = shareLink(); copyText(L2).then(function(ok){ say(ok ? 'Link copied. Paste it into a text, email or group post.' : 'Couldn\'t copy. The link is ' + L2); }); trackOnce('share-copy'); return; }
+  if(act === 'menu'){ S.cur = t.getAttribute('data-id'); save(); PARSE_INFO = {skipped:0}; renderEditor(); renderMenuTabs(); return; }
+  if(act === 'newmenu'){
+    if(!isPro() && S.menus.length >= FREE_MENUS){ proGate('A second song list'); return; }
+    var nm2 = SP.blankMenu(M().kind === 'ceremony' ? 'reception' : 'ceremony'); nm2.act = M().act; nm2.mail = M().mail; S.menus.push(nm2); S.cur = nm2.id; save(); track('menu-2'); PARSE_INFO = {skipped:0}; renderEditor(); renderMenuTabs(); $('songText').focus(); return;
+  }
+  if(act === 'delmenu'){ if(S.menus.length > 1 && confirm('Delete the list "' + (M().act || 'this list') + '"? Couples who already have its link keep it.')){ var id0 = S.cur; S.menus = S.menus.filter(function(m){ return m.id !== id0; }); delete S.raw[id0]; S.cur = S.menus[0].id; save(); renderEditor(); renderMenuTabs(); } return; }
+  /* couple */
+  if(t.closest('.tri') && t.hasAttribute('data-s')){ var row = t.closest('.song'); setState(row.getAttribute('data-k'), t.getAttribute('data-s')); return; }
+  if(t.hasAttribute('data-show')){ FILTER.show = t.getAttribute('data-show'); renderCounts(); renderSongs(); return; }
+  if(t.id === 'btnGoSend'){ $('sendSec').scrollIntoView({behavior:'smooth'}); return; }
+  if(t.id === 'btnAddExtra'){ if(CP.extra.length >= 40) return; CP.extra.push({t:'', a:'', n:'', w:'must'}); savePicks(); renderExtras(); var ei = document.querySelectorAll('[data-et]'); if(ei.length) ei[ei.length - 1].focus(); return; }
+  if(act === 'delextra'){ CP.extra.splice(+t.getAttribute('data-i'), 1); savePicks(); renderExtras(); return; }
+  if(t.id === 'btnMakeReply'){ makeReply(); return; }
+  if(t.id === 'btnCopyReply'){ copyText(REPLY_URL).then(function(ok){ say(ok ? 'Copied. Paste it into a message to ' + (CM.act || 'the band') + '.' : 'Couldn\'t copy. Try "Email it" instead.'); }); return; }
+  if(t.id === 'btnShareReply'){ navigator.share({title:'Our song picks', url:REPLY_URL}).catch(function(){}); return; }
+  if(t.id === 'btnPrintPicks'){ var rr = SP.cleanReply(SP.buildReply(CM, CP)); if(!PREVIEW) trackFor('couple-print', CM.src); printReply(rr); return; }
+  if(t.id === 'backFromPreview'){ e.preventDefault(); goHome(); return; }
+  /* sheet */
+  if(t.id === 'btnPrintSheet'){ if(!isSelfReply()) trackOnce('print-sheet'); printReply(R); return; }
+  if(t.id === 'btnCopyText'){ copyText(SP.replyText(R)).then(function(ok){ say(ok ? 'Copied as text. Paste it into the band chat or your notes.' : 'Couldn\'t copy here.'); }); if(!isSelfReply()) trackOnce('copy-text'); return; }
+  if(t.id === 'btnSaveWed'){ var res = keepWedding(R, false); if(res === 'new'){ $('btnSaveWed').hidden = true; say('Kept.'); } return; }
+  if(t.id === 'btnBackHome'){ e.preventDefault(); goHome(); return; }
+});
+function isSelfReply(){ var mine = lsGet('sp.mine', []); return Array.isArray(mine) && R && mine.indexOf(R.rid) >= 0; }
+document.addEventListener('input', function(e){
+  var t = e.target, m = M();
+  if(t.id === 'songText'){ onSongText(); return; }
+  if(t.id === 'actName'){ m.act = SP.clip(t.value, 60); edited(); if(S.menus.length > 1) renderMenuTabs(); return; }
+  if(t.id === 'actMail'){ m.mail = SP.cleanMenu({mail:t.value}).mail; edited(); return; }
+  if(t.id === 'intro'){ m.intro = SP.clip(t.value, 400); edited(); return; }
+  if(t.id === 'ownNote'){ m.ownNote = SP.clip(t.value, 200); edited(); return; }
+  if(t.id === 'mustMax' || t.id === 'dontMax'){ var v = Math.max(0, Math.min(200, Math.floor(+t.value) || 0)); if(t.id === 'mustMax') m.mustMax = v; else m.dontMax = v; edited(); return; }
+  if(t.hasAttribute('data-mom')){ m.moments[+t.getAttribute('data-mom')] = SP.clip(t.value, 60); edited(); return; }
+  /* couple */
+  if(!CM) return;
+  if(t.id === 'cSearch'){ FILTER.q = t.value.trim().toLowerCase(); renderSongs(); return; }
+  if(t.id === 'cNames'){ CP.names = SP.clip(t.value, 80); savePicks(); return; }
+  if(t.id === 'cVenue'){ CP.venue = SP.clip(t.value, 80); savePicks(); return; }
+  if(t.id === 'cNotes'){ CP.notes = String(t.value).slice(0, 1500); savePicks(); return; }
+  if(t.hasAttribute('data-mt') || t.hasAttribute('data-ma')){ var i = +(t.getAttribute('data-mt') || t.getAttribute('data-ma')), name = CM.moments[i], x = CP.mom[name] || {t:'', a:''}; if(t.hasAttribute('data-mt')) x.t = SP.clip(t.value, 120); else x.a = SP.clip(t.value, 80); CP.mom[name] = x; coupleTouched('moment'); return; }
+  var ei = ['et', 'ea', 'en'].filter(function(a){ return t.hasAttribute('data-' + a); })[0];
+  if(ei){ var e2 = CP.extra[+t.getAttribute('data-' + ei)]; if(e2){ e2[{et:'t', ea:'a', en:'n'}[ei]] = String(t.value).slice(0, ei === 'en' ? 160 : 120); coupleTouched('pick'); } return; }
+});
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if(t.id === 'kind'){ var m = M(), wasPreset = JSON.stringify(m.moments) === JSON.stringify(SP.PRESETS[m.kind]) || !m.moments.length; m.kind = t.value; if(wasPreset) m.moments = SP.PRESETS[m.kind].slice(); if(m.kind === 'ceremony' && m.mustMax === 15) m.mustMax = 0; edited(); renderEditor(); return; }
+  if(t.id === 'own'){ M().own = t.checked; $('ownNote').disabled = !t.checked; edited(); return; }
+  if(t.id === 'restoreFile'){ if(t.files && t.files[0]) restore(t.files[0]); t.value = ''; return; }
+  if(!CM) return;
+  if(t.id === 'cDate'){ CP.date = /^\d{4}-\d{2}-\d{2}$/.test(t.value) ? t.value : ''; savePicks(); return; }
+  if(t.id === 'cSec'){ FILTER.sec = t.value; renderSongs(); return; }
+  if(t.hasAttribute('data-mi')){ var name = CM.moments[+t.getAttribute('data-mi')]; if(!t.value) delete CP.mom[name]; else if(t.value === '__own') CP.mom[name] = {t:'', a:''}; else CP.mom[name] = {k:t.value}; coupleTouched('moment'); renderMomsC(); if(t.value === '__own'){ var f = document.querySelector('[data-mt="' + t.getAttribute('data-mi') + '"]'); if(f) f.focus(); } return; }
+  if(t.hasAttribute('data-ew')){ var e3 = CP.extra[+t.getAttribute('data-ew')]; if(e3){ e3.w = t.value === 'dont' ? 'dont' : 'must'; coupleTouched('pick'); } return; }
+});
+window.addEventListener('hashchange', route);
+window.addEventListener('popstate', function(){ if(!location.hash) goHome(); });
+window.addEventListener('storage', function(e){ if(e.key === KEY && !$('bandView').hidden && document.activeElement && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){ S = load(); renderEditor(); renderWeddings(); renderMenuTabs(); } });
+
+/* ---------- start ---------- */
+$('btnShareMenu').hidden = !canShare();
+renderEditor(); renderWeddings(); renderPro();
+route();
+if(S.firstDay && S.firstDay !== isoToday() && S.used && !location.hash) trackOnce('return-visit');
+if(/FBAN|FBAV|Instagram|FB_IAB|Messenger/i.test(navigator.userAgent || '')) $('inApp').hidden = false;
+recheck();
+var scrolled = false; window.addEventListener('scroll', function(){ if(window.scrollY > 200) scrolled = true; }, {passive:true});
+try{ var seenPro = false, proT = 0; new IntersectionObserver(function(es){ es.forEach(function(x){
+  clearTimeout(proT);
+  if(x.isIntersecting && !seenPro && !isPro() && !$('bandView').hidden) proT = setTimeout(function(){ if(!scrolled) return; seenPro = true; trackOnce('pro-view'); }, 2000);
+}); }, {threshold:0.4}).observe($('proSec')); }catch(e){}
+if(GC_CODE && !SKIP){ var gs = document.createElement('script'); gs.async = true; gs.src = '//gc.zgo.at/count.js'; gs.setAttribute('data-goatcounter', 'https://' + GC_CODE + '.goatcounter.com/count'); if(SELFTEST) gs.setAttribute('data-goatcounter-settings', '{"no_onload":true}'); gs.onload = function(){ GC_WAIT = 0; drain(); }; document.head.appendChild(gs); }
+(function(){
+  var q = new URLSearchParams(location.search);
+  var via = (q.get('via') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20), af = (q.get('a') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  if(VIA_EV) track('via-' + VIA_EV);
+  if(UNSHARE) track('unshare-' + UNSHARE);
+  if(af) track('aff-' + af);
+  if(BOUGHT){
+    track('bought-return'); if(!isPro()) setTimeout(function(){ $('proSec').scrollIntoView(); $('proKey').focus(); }, 400);
+    try{ ['bought', 'receipt_id', 'payment_id', 'checkout_status', 'status', 'state_id'].forEach(function(k){ q.delete(k); }); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash); }catch(e){}
+  }
+  if(via.indexOf('selftest') === 0 && q.get('fire') === 'all'){ ALL_EVENTS.forEach(function(n){ track(n); }); }
+})();
+/* ---------- paid pass-on links (11-30; the same block in 15 tools, only its last line differs) ---------- */
+(function(P, OWN, RE, HOME, PRICE){
+  var K = P + '.paid', MINE = P + '.pown', D60 = 60 * 864e5, tier = PRICE.replace('$', ''), m = null, now = null, table = null;
+  function get(k){ var s = null; try{ s = localStorage.getItem(k); return JSON.parse(s); }catch(e){ return s; } }
+  function set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function mine(x){ return [].concat(get(OWN), get(MINE)).indexOf(x) >= 0; }
+  function src(){ var r = now || get(K); return r && Date.now() - r.t < D60 && !mine(r.v) ? r.v : ''; }
+  function aff(){ var s = get(P + '.aff'); return s && (typeof s !== 'object' || (s.a && Date.now() - s.t < D60)); }
+  try{ m = RE.exec((new URLSearchParams(location.search).get('via') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20)); }catch(e){}
+  if(m && m[2]){ if(!mine(m[1])) set(K, now = {v: m[1], t: Date.now()}); }
+  else if(m){
+    if(!mine(m[1])) set(MINE, [m[1]].concat(get(MINE) || []).slice(0, 20));
+    try{ if((get(K) || {}).v === m[1]) localStorage.removeItem(K); }catch(e){}
+  }
+  if(src()) try{
+    var ac = new AbortController(); setTimeout(function(){ ac.abort(); }, 3000);
+    fetch('https://samsbench.com/data/paid.json', {signal: ac.signal}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ table = j; }).catch(function(){});
+  }catch(e){}
+  function swap(e){ try{
+    var a = e.button !== 2 && e.target.closest('a'), x = src(), r, was;
+    if(!a || a.href !== HOME || !x || !table || aff() || !(r = table[x][tier]) || Number(String(r.price).replace('$', '')) !== Number(tier)) return;
+    if(typeof r.url !== 'string' || !/^https:\/\/whop\.com\/checkout\/ch_[A-Za-z0-9]+\/?$/.test(r.url)) return;
+    was = a.getAttribute('href'); a.href = r.url;
+    setTimeout(function(){ if(a.href === r.url) a.setAttribute('href', was); }, 0);
+  }catch(err){} }
+  ['click', 'auxclick'].forEach(function(t){ document.addEventListener(t, swap, true); });
+})('sp', 'sp.vias', /^(sp[ac]-[a-z0-9]{4}|spb\d{4})(-s)?$/, CHECKOUT_HOME, PRICE);
+window.SPP = {state:function(){ return S; }, picks:function(){ return CP; }, pending:function(){ return QUEUE.length + (SENDING ? 1 : 0); }, queue:function(){ return QUEUE.slice(); }, events:ALL_EVENTS, replyUrl:function(){ return REPLY_URL; }, menuLink:menuLink};   // for tests
+})();
+</script>
+</body>
+</html>
