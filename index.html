@@ -290,8 +290,8 @@ Perfect - Ed Sheeran"></textarea>
       </div>
       <div id="proBuy">
         <div class="plans">
-          <div class="plan"><span class="price" id="priceOnce">$39</span><span>once, yours for good</span><a class="btn" id="buyLink" href="#" target="_top" style="background:#f2c35b;color:var(--night)">Get Pro for $39</a></div>
-          <div class="plan"><span class="price" id="priceYear">$12</span><span>a year, cancel any time</span><a class="btn ghost" id="buyYear" href="#" target="_top" style="background:var(--cream)">Get Pro for $12/yr</a></div>
+          <div class="plan"><span class="price" id="priceOnce">$5</span><span>a month, first month free. Cancel any time.</span><a class="btn" id="buyLink" href="#" target="_top" style="background:#f2c35b;color:var(--night)">Start the free month</a></div>
+          <div class="plan" hidden><span class="price" id="priceYear">$5</span><span>a year, cancel any time</span><a class="btn ghost" id="buyYear" href="#" target="_top" style="background:var(--cream)">Get Pro for $12/yr</a></div>
         </div>
         <p>Secure checkout by Whop, a payment company. Card, Apple Pay or PayPal, with a receipt.</p>
         <label for="proKey"><b>Already bought? Enter the email you paid with, or a gift code.</b></label>
@@ -625,11 +625,11 @@ var $ = function(id){ return document.getElementById(id); };
 var SITE = 'https://samsbench.com/setlist-picks/';
 var APP_KEY = 'setlist-picks';
 var VERIFY_URL = 'https://app-bizz-api.whop.site/api/verify';
-var CHECKOUT_HOME = 'https://whop.com/checkout/ch_Xe6eg53xYUzH5JO/';         // $39 one-time, returns to SITE?bought=1#proSec
-var CHECKOUT_PLAN = 'https://whop.com/checkout/plan_4NyS0UIf4qZfE';         // same price; used with ?a=<affiliate>
-var CHECKOUT_YEAR = 'https://whop.com/checkout/ch_pFyWnVbDL0lMhdw/';          // $12 a year
-var CHECKOUT_YEAR_PLAN = 'https://whop.com/checkout/plan_KBlelGyxB0PiE';
-var PRICE = '$39', PRICE_YEAR = '$12';
+var CHECKOUT_HOME = 'https://whop.com/checkout/ch_NzZwjWj3dqzvSep/';         // 12-16 user: first month free, then $5/month; returns to SITE?bought=1 (was $39 one-time ch_Xe6eg53xYUzH5JO / plan_4NyS0UIf4qZfE, buyers stay Pro)
+var CHECKOUT_PLAN = 'https://whop.com/checkout/plan_nftLEDwr53sxn';         // same monthly plan; used with ?a=<affiliate>
+var CHECKOUT_YEAR = CHECKOUT_HOME;          // 12-16: the $12/year plan (ch_pFyWnVbDL0lMhdw) is no longer sold; this button is hidden
+var CHECKOUT_YEAR_PLAN = CHECKOUT_PLAN;
+var PRICE = '$5', PRICE_YEAR = '$5';
 /* gift codes are checked by app-bizz-api (11-25 attack fix #6); build.py writes their fingerprints to gift_hashes.json */
 var GIFT_OK = {};
 function giftAsk(h){ return fetch(VERIFY_URL, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({app:APP_KEY, gift:h})}).then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(j){ if(!j || !j.ok) throw new Error('bad reply'); GIFT_OK[h] = !!j.valid; return GIFT_OK[h]; }); }
@@ -880,7 +880,7 @@ function affCode(){
 }
 function renderPro(){
   var a = affCode();
-  $('buyLink').href = a ? CHECKOUT_PLAN + '?a=' + encodeURIComponent(a) : CHECKOUT_HOME; $('buyLink').textContent = 'Get Pro for ' + PRICE;
+  $('buyLink').href = a ? CHECKOUT_PLAN + '?a=' + encodeURIComponent(a) : CHECKOUT_HOME; $('buyLink').textContent = 'Start the free month';
   $('buyYear').href = a ? CHECKOUT_YEAR_PLAN + '?a=' + encodeURIComponent(a) : CHECKOUT_YEAR; $('buyYear').textContent = 'Get Pro for ' + PRICE_YEAR + '/yr';
   $('priceOnce').textContent = PRICE; $('priceYear').textContent = PRICE_YEAR; $('freeN').textContent = FREE_WED;
   if(isPro()){
@@ -893,7 +893,7 @@ function renderPro(){
   $('btnCsv').classList.toggle('pro', !isPro());
   renderMenuTabs();
 }
-function proGate(why){ track('pro-limit'); say(why + ' is part of Pro (' + PRICE + ' once or ' + PRICE_YEAR + ' a year).'); if(!$('bandView').hidden) $('proSec').scrollIntoView({behavior:'smooth'}); }
+function proGate(why){ track('pro-limit'); say(why + ' is part of Pro (first month free, then ' + PRICE + ' a month).'); if(!$('bandView').hidden) $('proSec').scrollIntoView({behavior:'smooth'}); }
 function sha256hex(s){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); }); }
 var BOUGHT = /[?&](bought=1|checkout_status=success)(&|$)/.test(location.search);
 var unlocking = false;
@@ -922,12 +922,12 @@ function unlock(){
     }).catch(function(){ unlocking = false; msg.innerHTML = '<span class="err">Couldn\'t reach the checker right now. Check your connection, or wait a few minutes and try again.</span>'; });
 }
 function recheck(){
-  if(!PRO.email || (PRO.t && Date.now() - PRO.t < 30 * 864e5)) return;
+  if(!PRO.email || (PRO.t && Date.now() - PRO.t < 7 * 864e5)) return;   // 12-16 monthly: every 7 days (was 30 for the yearly plan)
   fetch(VERIFY_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({app:APP_KEY, email:PRO.email})})
     .then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
       if(!j || !j.ok) return;
       if(j.valid){ PRO.t = Date.now(); lsSet(PROKEY, PRO); }
-      else { PRO = {}; try{ localStorage.removeItem(PROKEY); }catch(e){} track('pro-lapsed'); renderPro(); $('proMsg').innerHTML = '<span class="err">Your Pro year has ended. Renew below; your weddings are still here.</span>'; }
+      else { PRO = {}; try{ localStorage.removeItem(PROKEY); }catch(e){} track('pro-lapsed'); renderPro(); $('proMsg').innerHTML = '<span class="err">Your Pro has ended. Start it again below; your weddings are still here.</span>'; }
     }).catch(function(){});
 }
 var buying = false;
