@@ -6,6 +6,8 @@
 <title>Setlist Picks: your song list, as a menu your couple ticks</title>
 <meta name="description" content="Free tool for wedding bands, string quartets, harpists and pianists. Paste your song list once, send each couple a link, they tick must play / if there's time / don't play and pick a song for each moment. Their reply opens as the night's setlist. No sign-up, no app for the couple.">
 <link rel="canonical" href="https://samsbench.com/setlist-picks/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1a2e'/%3E%3Crect x='6' y='5' width='20' height='22' rx='2' fill='%23f7efe0'/%3E%3Crect x='9' y='9' width='14' height='2.5' fill='%231f1a2e'/%3E%3Ccircle cx='11' cy='15.5' r='2' fill='%239a6400'/%3E%3Crect x='15' y='14.5' width='8' height='2' fill='%231f1a2e'/%3E%3Ccircle cx='11' cy='21.5' r='2' fill='%232f6b5a'/%3E%3Crect x='15' y='20.5' width='8' height='2' fill='%231f1a2e'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Setlist Picks: your song list, as a menu your couple ticks">
 <meta property="og:description" content="Paste your repertoire once. Each couple gets a link, ticks must play / if there's time / don't play, picks the first-dance song, and sends it back as your setlist for the night. Free, no sign-up.">
 <meta property="og:url" content="https://samsbench.com/setlist-picks/">
@@ -194,6 +196,10 @@ footer.site{margin-top:34px;font-size:15px;border-top:1.5px solid var(--line2);p
     <h1>Setlist <i>Picks</i></h1>
     <p>Your song list, as a menu your couple ticks. Paste your repertoire once. Each couple gets a link, marks <b>must play</b>, <b>if there's time</b> and <b>don't play</b>, picks a song for each moment, and sends it back. It opens as your setlist for the night.</p>
     <ol class="steps"><li><b>1</b>Paste your song list</li><li><b>2</b>Send the couple a link</li><li><b>3</b>Open their reply, print the night</li></ol>
+    <div class="row" style="margin-top:16px">
+      <a class="btn" href="#hList" style="background:#f2c35b;color:var(--night)">Paste my song list</a>
+      <button class="btn ghost" id="btnHeroSample" style="color:var(--cream);border-color:rgba(247,239,224,.6)">Try a sample band</button>
+    </div>
   </div>
   <div class="card" aria-hidden="true">
     <h3>Ana &amp; Ben · Jun 12</h3>
@@ -218,7 +224,7 @@ September - Earth, Wind &amp; Fire
 At Last - Etta James
 Perfect - Ed Sheeran"></textarea>
         <p style="margin-top:8px;font-size:15px">Copy straight from your website, a PDF, a Word file or a spreadsheet. <b>Title - Artist</b>, <b>Title by Artist</b> and spreadsheet columns all work. A line like <b>## Motown</b> or <b>MOTOWN</b> starts a section. A https:// link on a line becomes a "listen" link for the couple.</p>
-        <div class="row"><button class="btn ghost small" id="btnSample">Fill in a sample list</button></div>
+        <div class="row"><button class="btn ghost small" id="btnSample">Fill in a sample list</button><button class="btn ghost small" id="btnClearList">Clear list</button></div>
       </div>
       <div>
         <p class="count" id="songCount">No songs yet.</p>
@@ -232,7 +238,7 @@ Perfect - Ed Sheeran"></textarea>
     <div class="panel">
       <div class="row">
         <div class="f"><label for="actName">Your band or act name</label><input id="actName" type="text" maxlength="60" placeholder="e.g. The Velvet Hour"></div>
-        <div class="f"><label for="actMail">Where should their picks come back? (your email, optional)</label><input id="actMail" type="email" maxlength="190" placeholder="bookings@yourband.com"></div>
+        <div class="f"><label for="actMail">Where should their picks come back? (your email, optional)</label><input id="actMail" type="email" maxlength="190" placeholder="bookings@yourband.com"><span id="mailHint" class="err" style="font-size:13px;display:block;margin-top:4px" hidden></span></div>
         <div class="f sm"><label for="kind">You play the</label><select id="kind"><option value="reception">Reception / party</option><option value="ceremony">Ceremony / cocktails</option><option value="none">Other event</option></select></div>
       </div>
       <div class="row" style="margin-top:12px">
@@ -285,17 +291,17 @@ Perfect - Ed Sheeran"></textarea>
           <li><b>More than one list.</b> A ceremony list and a party list, or one per band you run.</li>
           <li><b>The season as a spreadsheet</b> (CSV): every wedding, moment and song.</li>
         </ul>
-        <p>Free stays free: your list, the couple's link, their picks back as a setlist, printing and copying.</p>
+        <p><b>Free forever:</b> 1 song list, unlimited couples' links, printing, text copy, and keeping up to 3 weddings at a time.</p>
         <div id="proState"></div>
       </div>
       <div id="proBuy">
         <div class="plans">
-          <div class="plan"><span class="price" id="priceOnce">$5</span><span>a month, first month free. Cancel any time.</span><a class="btn" id="buyLink" href="#" target="_top" style="background:#f2c35b;color:var(--night)">Start the free month</a></div>
-          <div class="plan" hidden><span class="price" id="priceYear">$5</span><span>a year, cancel any time</span><a class="btn ghost" id="buyYear" href="#" target="_top" style="background:var(--cream)">Get Pro for $12/yr</a></div>
+          <div class="plan"><span class="price" id="priceOnce">$5</span><span>a month, first month free. Cancel any time.</span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener noreferrer" style="background:#f2c35b;color:var(--night)">Start the free month</a></div>
+          <div class="plan" hidden><span class="price" id="priceYear">$5</span><span>a year, cancel any time</span><a class="btn ghost" id="buyYear" href="#" target="_blank" rel="noopener noreferrer" style="background:var(--cream)">Get Pro for $12/yr</a></div>
         </div>
         <p>Secure checkout by Whop, a payment company. Card, Apple Pay or PayPal, with a receipt.</p>
         <label for="proKey"><b>Already bought? Enter the email you paid with, or a gift code.</b></label>
-        <div class="row" style="margin-top:6px"><input type="text" id="proKey" placeholder="you@example.com or gift code" style="flex:1 1 220px;width:auto"><button class="btn ghost" id="btnUnlock" style="background:var(--cream)">Unlock Pro</button></div>
+        <div class="row" style="margin-top:6px"><input type="text" id="proKey" autocomplete="off" placeholder="you@example.com or gift code" style="flex:1 1 220px;width:auto"><button class="btn ghost" id="btnUnlock" style="background:var(--cream)">Unlock Pro</button></div>
         <p id="proMsg" aria-live="polite"></p>
       </div>
     </div>
@@ -308,7 +314,7 @@ Perfect - Ed Sheeran"></textarea>
 
   <footer class="site">
     <p><b>Nothing is uploaded.</b> Your song list and each couple's picks travel inside the links themselves and are kept in this browser. iPhone Safari can clear saved pages after 7 days without a visit, so download a backup now and then.</p>
-    <p>Setlist Picks is made by Sam's Bench · <a href="https://samsbench.com/">samsbench.com</a></p>
+    <p>Setlist Picks is made by Sam's Bench · <a href="https://samsbench.com/">All tools at samsbench.com</a></p>
     <p class="sb-contact" style="margin:10px 0 0;font-size:14px">Questions or refunds: <a href="mailto:sam@samsbench.com">sam@samsbench.com</a> · <a href="https://samsbench.com/privacy/">Privacy</a> · <a href="https://samsbench.com/terms/">Terms</a> · <a href="https://samsbench.com/refund/">Refunds (30 days)</a></p>
   </footer>
 </main>
@@ -363,6 +369,7 @@ Perfect - Ed Sheeran"></textarea>
       <div class="panel">
         <p id="sendLead">Your picks are saved on this phone. When you're ready, send them; you can change them and send again any time.</p>
         <div class="sendbox"><button class="btn" id="btnMakeReply">Make the link for the band</button><button class="btn ghost" id="btnPrintPicks">Print my picks</button></div>
+        <p id="replyStale" class="note warn" hidden style="margin-top:10px">You updated your picks — press <b>Make the link for the band</b> again so your link includes the latest changes.</p>
         <div id="replyOut" hidden style="margin-top:12px">
           <div class="sendbox"><a class="btn" id="btnMailReply" href="#">Email it to the band</a><button class="btn ghost" id="btnCopyReply">Copy the link</button><button class="btn ghost" id="btnShareReply" hidden>Share…</button></div>
           <p style="margin-top:10px">The link holds your picks. Changed your mind later? Come back to this page, change the ticks and send again.</p>
@@ -796,7 +803,7 @@ function creditPass(){
     PENDING_S = '';
   }
 }
-function edited(){ started(); M().ed = Date.now(); if(listMade()){ trackOnce('list-made'); creditPass(); } save(); }
+function edited(){ started(); M().ed = Date.now(); if(listMade()){ trackOnce('list-made'); creditPass(); } if($('menuMsg')) $('menuMsg').textContent = ''; save(); }
 
 function renderMenuTabs(){
   var el = $('menuTabs');
@@ -826,12 +833,14 @@ function renderMoms(){
   $('moms').innerHTML = m.moments.length ? m.moments.map(function(x, i){ return '<div class="m"><input type="text" maxlength="60" data-mom="' + i + '" value="' + esc(x) + '" aria-label="Moment ' + (i + 1) + '"><button class="x" data-act="delmom" data-i="' + i + '" aria-label="Remove ' + esc(x) + '">×</button></div>'; }).join('') : '<p>No moments: the couple only ticks songs.</p>';
 }
 var parseT = 0;
+function syncSongText(){
+  clearTimeout(parseT);
+  var m = M(), r = SP.parseList($('songText').value); PARSE_INFO = r;
+  m.songs = r.songs; S.raw[m.id] = $('songText').value.slice(0, 200000); edited(); renderParsed();
+}
 function onSongText(){
   clearTimeout(parseT);
-  parseT = setTimeout(function(){
-    var m = M(), r = SP.parseList($('songText').value); PARSE_INFO = r;
-    m.songs = r.songs; S.raw[m.id] = $('songText').value.slice(0, 200000); edited(); renderParsed();
-  }, 250);
+  parseT = setTimeout(syncSongText, 250);
 }
 function menuForLink(){
   var m = SP.cleanMenu(JSON.parse(JSON.stringify(M())));
@@ -839,7 +848,9 @@ function menuForLink(){
   return m;
 }
 function menuLink(){ return SP.pack(SP.menuWire(menuForLink())).then(function(s){ return SITE + '#m=' + s; }); }
+function previewLink(){ var base = location.href.split('#')[0].split('?')[0]; return SP.pack(SP.menuWire(menuForLink())).then(function(s){ return base + '#m=' + s; }); }
 function checkReady(){
+  if($('songText').value !== (Object.prototype.hasOwnProperty.call(S.raw, M().id) ? S.raw[M().id] : SP.songsToText(M().songs))) syncSongText();
   var m = M();
   if(!m.songs.length){ say('Paste your song list first.'); $('songText').focus(); return false; }
   if(!m.act){ say('Add your band or act name, so the couple knows whose list it is.'); $('actName').focus(); return false; }
@@ -930,17 +941,8 @@ function recheck(){
       else { PRO = {}; try{ localStorage.removeItem(PROKEY); }catch(e){} track('pro-lapsed'); renderPro(); $('proMsg').innerHTML = '<span class="err">Your Pro has ended. Start it again below; your weddings are still here.</span>'; }
     }).catch(function(){});
 }
-var buying = false;
-window.addEventListener('pageshow', function(){ buying = false; });
 function buyClick(e, a, kind){
-  if(e.ctrlKey || e.metaKey || e.shiftKey){ track('buy-click'); track('buy-' + kind); return; }
-  e.preventDefault(); if(buying) return; buying = true;
-  var url = a.href, names = SELFTEST ? ['buy-click.' + SRC, 'buy-' + kind + '.' + SRC] : (SRC ? ['buy-click.' + SRC, 'buy-click', 'buy-' + kind] : ['buy-click', 'buy-' + kind]);
-  var gc = window.goatcounter && window.goatcounter.count && !SKIP;
-  function hit(n){ try{ window.goatcounter.count({path:n, title:n, event:true}); }catch(err){} }
-  if(gc) names.forEach(function(n, i){ setTimeout(function(){ hit(n); }, i * 450); });
-  setTimeout(function(){ location.href = url; }, gc ? names.length * 450 : 150);
-  setTimeout(function(){ buying = false; }, 3000);
+  track('buy-click'); track('buy-' + kind);
 }
 ['buyLink', 'buyYear'].forEach(function(id){ $(id).addEventListener('auxclick', function(e){ if(e.button === 1){ track('buy-click'); track('buy-' + (id === 'buyYear' ? 'year' : 'once')); } }); });
 
@@ -961,7 +963,10 @@ function restore(file){
    ===================================================================================== */
 var CM = null, CP = null, PREVIEW = false, FILTER = {q:'', sec:'*', show:'all'};
 function pickKey(){ return 'sp.p.' + CM.id; }
-function savePicks(){ lsSet(pickKey(), CP); }
+function savePicks(keepReply){
+  lsSet(pickKey(), CP);
+  if(!keepReply && $('replyOut') && !$('replyOut').hidden){ $('replyOut').hidden = true; if($('replyStale')) $('replyStale').hidden = false; }
+}
 function openMenu(m){
   CM = m; PREVIEW = S.menus.some(function(x){ return x.id === m.id; });
   CP = SP.cleanPicks(lsGet(pickKey(), null), m) || SP.blankPicks(m);
@@ -1060,8 +1065,9 @@ function makeReply(){
   var c = SP.counts(CP);
   if(!c.must && !c.maybe && !c.dont && !Object.keys(CP.mom).length && !CP.extra.length && !CP.notes){ say('Tick a few songs first.'); return; }
   replyLink().then(function(L){
-    REPLY_URL = L; CP.sent = Date.now(); savePicks();
+    REPLY_URL = L; CP.sent = Date.now(); savePicks(true);
     var mine = lsGet('sp.mine', []); if(!Array.isArray(mine)) mine = []; if(mine.indexOf(CP.rid) < 0){ mine.push(CP.rid); lsSet('sp.mine', mine.slice(-50)); }
+    if($('replyStale')) $('replyStale').hidden = true;
     $('replyOut').hidden = false;
     var subj = 'Our song picks' + (CP.names ? ': ' + CP.names : '') + (CP.date ? ' (' + SP.dateText(CP.date) + ')' : '');
     $('btnMailReply').href = 'mailto:' + (CM.mail ? encodeURIComponent(CM.mail).replace(/%40/g, '@') : '') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent('Hi ' + (CM.act || '') + ',\n\nHere are our song picks. Open the link to see them as your setlist:\n\n' + L + '\n\n' + CP.names);
@@ -1135,19 +1141,45 @@ function openReply(r, fromLink){
   $('sNotice').innerHTML = notice; $('sChanges').innerHTML = chg;
   window.scrollTo(0, 0);
 }
-function printReply(r){
+function buildPrintReplyHtml(r){
   var nm = function(x){ return esc(x[0]) + (x[1] ? ' · ' + esc(x[1]) : ''); };
   var h = '<h1>' + esc(r.names || 'Wedding') + '</h1><p class="sub">' + esc([SP.dateText(r.date), r.venue, r.act].filter(Boolean).join(' · ')) + '</p>';
   if(r.mom.length) h += '<h2>Moments</h2><table>' + r.mom.map(function(x){ return '<tr><td style="width:34%"><b>' + esc(x[0]) + '</b></td><td>' + (x[1] ? nm([x[1], x[2]]) + (x[3] ? '' : ' (not on our list)') : '—') + '</td></tr>'; }).join('') + '</table>';
-  h += '<h2>Do not play (' + r.dont.length + ')</h2><div class="cols">' + (r.dont.map(function(x){ return '<div class="dont">✕ ' + nm(x) + '</div>'; }).join('') || '<div>None</div>') + r.extra.filter(function(x){ return x[3] === 'dont'; }).map(function(x){ return '<div class="dont">✕ ' + nm(x) + '</div>'; }).join('') + '</div>';
+  var extraDont = r.extra.filter(function(x){ return x[3] === 'dont'; });
+  var totalDont = r.dont.length + extraDont.length;
+  var dontItems = r.dont.map(function(x){ return '<div class="dont">✕ ' + nm(x) + '</div>'; }).concat(extraDont.map(function(x){ return '<div class="dont">✕ ' + nm(x) + '</div>'; })).join('');
+  h += '<h2>Do not play (' + totalDont + ')</h2><div class="cols">' + (dontItems || '<div>None</div>') + '</div>';
   h += '<h2>Must play (' + r.must.length + ')</h2><div class="cols">' + (r.must.map(function(x){ return '<div>★ ' + nm(x) + '</div>'; }).join('') || '<div>None</div>') + '</div>';
   h += '<h2>If there\'s time (' + r.maybe.length + ')</h2><div class="cols">' + (r.maybe.map(function(x){ return '<div>○ ' + nm(x) + '</div>'; }).join('') || '<div>None</div>') + '</div>';
   var ex = r.extra.filter(function(x){ return x[3] !== 'dont'; });
   if(ex.length) h += '<h2>Requests not on our list</h2>' + ex.map(function(x){ return '<div>+ ' + nm(x) + (x[2] ? ' (' + esc(x[2]) + ')' : '') + '</div>'; }).join('');
   if(r.notes) h += '<h2>Notes</h2><div style="white-space:pre-line">' + esc(r.notes) + '</div>';
   h += '<p class="foot">Setlist Picks · samsbench.com/setlist-picks</p>';
-  $('printArea').innerHTML = h; window.print();
+  return h;
 }
+function buildPrintMenuHtml(m){
+  var h = '<h1>' + esc(m.act || 'Song list') + '</h1><p class="sub">' + m.songs.length + ' song' + (m.songs.length === 1 ? '' : 's') + '</p>';
+  var sec = null, items = '';
+  m.songs.forEach(function(s){
+    var g = s.g || '';
+    if(g !== sec){ if(items) h += '<div class="cols">' + items + '</div>'; items = ''; sec = g; if(g) h += '<h2>' + esc(g) + '</h2>'; }
+    items += '<div>' + esc(s.t) + (s.a ? ' · ' + esc(s.a) : '') + '</div>';
+  });
+  if(items) h += '<div class="cols">' + items + '</div>';
+  h += '<p class="foot">Setlist Picks · samsbench.com/setlist-picks</p>';
+  return h;
+}
+function printReply(r){
+  $('printArea').innerHTML = buildPrintReplyHtml(r);
+  window.print();
+}
+window.addEventListener('beforeprint', function(){
+  if($('printArea').innerHTML) return;
+  if(!$('sheetView').hidden && R) $('printArea').innerHTML = buildPrintReplyHtml(R);
+  else if(!$('coupleView').hidden && CM && CP) $('printArea').innerHTML = buildPrintReplyHtml(SP.cleanReply(SP.buildReply(CM, CP)));
+  else if(!$('bandView').hidden && M().songs.length) $('printArea').innerHTML = buildPrintMenuHtml(M());
+});
+window.addEventListener('afterprint', function(){ $('printArea').innerHTML = ''; });
 
 /* ---------- routing ---------- */
 function route(){
@@ -1172,14 +1204,30 @@ document.addEventListener('click', function(e){
   if(t.id === 'buyLink'){ buyClick(e, t, 'once'); return; }
   if(t.id === 'buyYear'){ buyClick(e, t, 'year'); return; }
   if(t.id === 'btnUnlock'){ unlock(); return; }
-  if(t.id === 'btnSample'){ if($('songText').value.trim() && !confirm('Replace what you pasted with the sample list?')) return; $('songText').value = SAMPLE; if(!M().act){ M().act = 'The Velvet Hour'; $('actName').value = M().act; } track('sample'); onSongText(); return; }
+  if(t.id === 'btnSample' || t.id === 'btnHeroSample'){
+    if($('songText').value.trim() && !confirm('Replace what you pasted with the sample list?')) return;
+    $('songText').value = SAMPLE;
+    if(!M().act){ M().act = 'The Velvet Hour'; $('actName').value = M().act; }
+    track('sample'); syncSongText();
+    if(t.id === 'btnHeroSample') $('hList').scrollIntoView({behavior:'smooth'});
+    say('Sample band loaded. Click "See it as your couple will" below to try the couple view.');
+    return;
+  }
+  if(t.id === 'btnClearList'){
+    if(!$('songText').value.trim() && !M().songs.length) return;
+    if($('songText').value.trim() !== SAMPLE && !confirm('Clear this song list?')) return;
+    $('songText').value = '';
+    if(M().act === 'The Velvet Hour'){ M().act = ''; $('actName').value = ''; }
+    syncSongText(); $('songText').focus(); say('List cleared. Paste your own songs.');
+    return;
+  }
   if(t.id === 'btnAddMom'){ var m = M(); if(m.moments.length >= 16) return; m.moments.push(''); edited(); renderMoms(); var ins = document.querySelectorAll('[data-mom]'); if(ins.length) ins[ins.length - 1].focus(); return; }
   if(t.id === 'btnResetMom'){ var m2 = M(); m2.moments = SP.PRESETS[m2.kind].slice(); edited(); renderMoms(); return; }
   if(act === 'delmom'){ M().moments.splice(+t.getAttribute('data-i'), 1); edited(); renderMoms(); return; }
   if(t.id === 'btnCopyMenu'){ doMenuLink('copy'); return; }
   if(t.id === 'btnMailMenu'){ doMenuLink('mail'); return; }
   if(t.id === 'btnShareMenu'){ doMenuLink('share'); return; }
-  if(t.id === 'btnPreview'){ e.preventDefault(); if(!checkReady()) return; var w = window.open('', '_blank'); menuLink().then(function(L){ if(w) w.location.href = L; else location.href = L; }); return; }
+  if(t.id === 'btnPreview'){ e.preventDefault(); if(!checkReady()) return; var w = window.open('', '_blank'); previewLink().then(function(L){ if(w) w.location.href = L; else location.href = L; }); return; }
   if(t.id === 'btnOpenReply'){ var v = $('pasteReply').value.trim(), mm = v.match(/#r=([A-Za-z0-9_%-]+)/); if(!mm){ say('That isn\'t a couple\'s link. It should have #r= in it.'); return; } location.hash = 'r=' + mm[1]; return; }
   if(act === 'openwed'){ var wd = wedByRid(t.getAttribute('data-rid')); if(wd){ try{ history.pushState(null, '', location.pathname + location.search + '#w'); }catch(err){} openReply(wd.r, false); } return; }
   if(act === 'delwed'){ var rid = t.getAttribute('data-rid'), wd2 = wedByRid(rid); if(wd2 && confirm('Remove ' + (wd2.r.names || 'this wedding') + '? Their link still opens it again.')){ S.weddings = S.weddings.filter(function(x){ return x.r.rid !== rid; }); save(); renderWeddings(); } return; }
@@ -1215,7 +1263,7 @@ document.addEventListener('input', function(e){
   var t = e.target, m = M();
   if(t.id === 'songText'){ onSongText(); return; }
   if(t.id === 'actName'){ m.act = SP.clip(t.value, 60); edited(); if(S.menus.length > 1) renderMenuTabs(); return; }
-  if(t.id === 'actMail'){ m.mail = SP.cleanMenu({mail:t.value}).mail; edited(); return; }
+  if(t.id === 'actMail'){ m.mail = SP.cleanMenu({mail:t.value}).mail; if($('mailHint')) $('mailHint').hidden = true; edited(); return; }
   if(t.id === 'intro'){ m.intro = SP.clip(t.value, 400); edited(); return; }
   if(t.id === 'ownNote'){ m.ownNote = SP.clip(t.value, 200); edited(); return; }
   if(t.id === 'mustMax' || t.id === 'dontMax'){ var v = Math.max(0, Math.min(200, Math.floor(+t.value) || 0)); if(t.id === 'mustMax') m.mustMax = v; else m.dontMax = v; edited(); return; }
@@ -1240,6 +1288,17 @@ document.addEventListener('change', function(e){
   if(t.id === 'cSec'){ FILTER.sec = t.value; renderSongs(); return; }
   if(t.hasAttribute('data-mi')){ var name = CM.moments[+t.getAttribute('data-mi')]; if(!t.value) delete CP.mom[name]; else if(t.value === '__own') CP.mom[name] = {t:'', a:''}; else CP.mom[name] = {k:t.value}; coupleTouched('moment'); renderMomsC(); if(t.value === '__own'){ var f = document.querySelector('[data-mt="' + t.getAttribute('data-mi') + '"]'); if(f) f.focus(); } return; }
   if(t.hasAttribute('data-ew')){ var e3 = CP.extra[+t.getAttribute('data-ew')]; if(e3){ e3.w = t.value === 'dont' ? 'dont' : 'must'; coupleTouched('pick'); } return; }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  if(e.target && e.target.id === 'proKey'){ e.preventDefault(); unlock(); }
+  else if(e.target && e.target.id === 'pasteReply'){ e.preventDefault(); $('btnOpenReply').click(); }
+});
+$('actMail').addEventListener('blur', function(){
+  var v = this.value.trim(), h = $('mailHint');
+  if(!h) return;
+  if(v && !SP.cleanMenu({mail:v}).mail){ h.textContent = 'That does not look like a full email address, so it will not be added to the couple\'s link.'; h.hidden = false; }
+  else { h.textContent = ''; h.hidden = true; }
 });
 window.addEventListener('hashchange', route);
 window.addEventListener('popstate', function(){ if(!location.hash) goHome(); });
