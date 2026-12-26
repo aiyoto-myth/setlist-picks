@@ -19,9 +19,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f4eee3; --card:#fffaf1; --ink:#1d1a24; --ink2:#3a3445; --line:#d9cdb8; --line2:#bfae90;
+  --paper:#f4eee3; --card:#fffaf1; --ink:#1d1a24; --ink2:#3a3445; --line:#d9cdb8; --line2:#bfae90; --border-ui:#8a7b62;
   --night:#1f1a2e; --night2:#2c2540; --cream:#f7efe0;
-  --must:#9a6400; --mustBg:#fbe7b8; --maybe:#2f6b5a; --maybeBg:#d7ece3; --dont:#962330; --dontBg:#f7d9dc;
+  --must:#7c4e00; --mustBg:#fbe7b8; --maybe:#255a4b; --maybeBg:#d7ece3; --dont:#962330; --dontBg:#f7d9dc;
   --accent:#5b3fa0; --accent2:#45307c; --focus:#1d4ed8; --ok:#2f6b3a; --okBg:#e1efdf; --warn:#9f1d0b; --warnBg:#fde0d2;
 }
 *{box-sizing:border-box}
@@ -34,9 +34,13 @@ h2{font-size:32px;margin:0 0 8px}
 h3{font-size:22px}
 p{margin:0 0 10px}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{width:100%;border:1.5px solid var(--line2);border-radius:9px;background:#fff;padding:9px 11px;min-height:44px}
+input,select,textarea{width:100%;border:1.5px solid var(--border-ui);border-radius:9px;background:#fff;padding:9px 11px;min-height:44px}
 textarea{min-height:90px;resize:vertical}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top :focus-visible,#proSec :focus-visible,.hero :focus-visible{outline:3px solid #f2c35b;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--night);color:#fff;padding:10px 16px;border-radius:8px;font-weight:800;text-decoration:none;border:2px solid #f2c35b}
+.skip-link:focus{left:12px}
 label{font-weight:800;font-size:15px;display:block;margin-bottom:4px}
 .in{max-width:1080px;margin:0 auto;padding:0 16px}
 main{max-width:1080px;margin:0 auto;padding:8px 16px 40px}
@@ -47,11 +51,15 @@ section{margin-top:34px}
 .row .f.sm{flex:0 1 180px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;text-align:center}
 .btn:hover{background:var(--accent2)}
+.btn.gold{background:#f2c35b;color:var(--night)}
+.btn.gold:hover{background:#e5b23e;color:var(--night)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn.ghost:hover{background:#efe6f7}
-.btn.small{min-height:36px;padding:6px 12px;font-size:15px}
+.top .btn.ghost{color:var(--cream);border-color:rgba(247,239,224,.75);background:transparent}
+.top .btn.ghost:hover{background:rgba(247,239,224,.16);color:#fff;border-color:#fff}
+.btn.small{min-height:38px;padding:6px 12px;font-size:15px}
 .btn.pro::after{content:"PRO";font-size:11px;font-weight:800;background:var(--mustBg);color:var(--must);border-radius:4px;padding:1px 5px;margin-left:4px}
-.x{border:0;background:none;color:var(--ink2);font-size:22px;line-height:1;width:40px;height:40px;border-radius:8px;cursor:pointer;flex:none}
+.x{border:0;background:none;color:var(--ink2);font-size:22px;line-height:1;width:44px;height:44px;border-radius:8px;cursor:pointer;flex:none}
 .x:hover{background:#eadfcb}
 .note{border-radius:10px;padding:10px 12px;margin:0 0 12px;background:#efe6f7;border:1.5px solid #cdbbe8}
 .note.warn{background:var(--warnBg);border-color:#efb7a0}
@@ -66,7 +74,7 @@ section{margin-top:34px}
 .steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-weight:600;color:#fff}
 .steps li b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#f2c35b;color:var(--night);align-items:center;justify-content:center;font-size:14px;margin-right:6px}
 .card{background:var(--cream);color:var(--ink);border-radius:6px;padding:18px 18px 14px;box-shadow:6px 6px 0 #f2c35b;transform:rotate(-1.5deg);font-size:15px}
-.card h3{font-size:20px;text-align:center;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.card .card-title{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;font-size:20px;text-align:center;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
 .card .l{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted var(--line2)}
 .card .l:last-child{border:0}
 /* picks */
@@ -101,7 +109,7 @@ section{margin-top:34px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .filters input{flex:1 1 220px;width:auto}
 .filters select{flex:0 1 220px;width:auto}
-.chip{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:5px 12px;min-height:36px;font-weight:600;cursor:pointer;font-size:15px}
+.chip{border:1.5px solid var(--border-ui);background:#fff;border-radius:999px;padding:5px 12px;min-height:38px;font-weight:600;cursor:pointer;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .songs{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
 .songs h3{font-size:20px;background:#f3ead9;padding:8px 14px;border-top:1.5px solid var(--line)}
@@ -113,7 +121,7 @@ section{margin-top:34px}
 .song.must{background:#fff6de}.song.maybe{background:#eef7f2}.song.dont{background:#fcecee}
 .song.dont .t{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--dont)}
 .tri{display:flex;gap:4px}
-.tri button{border:1.5px solid var(--line2);background:#fff;border-radius:9px;min-height:40px;min-width:62px;padding:4px 8px;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink2)}
+.tri button{border:1.5px solid var(--border-ui);background:#fff;border-radius:9px;min-height:44px;min-width:62px;padding:4px 8px;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink2)}
 .tri button[data-s=must][aria-pressed=true]{background:var(--must);border-color:var(--must);color:#fff}
 .tri button[data-s=maybe][aria-pressed=true]{background:var(--maybe);border-color:var(--maybe);color:#fff}
 .tri button[data-s=dont][aria-pressed=true]{background:var(--dont);border-color:var(--dont);color:#fff}
@@ -127,28 +135,31 @@ section{margin-top:34px}
 #sheetView .hero h1{font-size:46px;color:#fff}
 #sheetView .hero p{font-size:18px;margin:6px 0 0}
 .sheet{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.sheet .panel h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.sheet .panel h2,.sheet .panel h3,#sChanges .panel h2{font-size:22px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .sheet ol,.sheet ul{margin:0;padding-left:22px}
 .sheet li{padding:2px 0}
-.sheet .momt td{padding:6px 8px;border-bottom:1px solid #eee3cf;vertical-align:top}
-.sheet .momt td:first-child{font-weight:800;white-space:nowrap}
+.sheet .momt th,.sheet .momt td{padding:6px 8px;border-bottom:1px solid #eee3cf;vertical-align:top;text-align:left}
+.sheet .momt th{font-weight:800;white-space:nowrap}
 .sheet .dontp{border-color:#e7a8b0;background:#fff3f4}
 .sheet .dontp li{font-weight:800;color:var(--dont)}
 .chg li.add::marker{content:"+ "}
 .chg li.del::marker{content:"− "}
 .chg li.mod::marker{content:"~ "}
 .plans{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
-.plan{flex:1 1 200px;background:var(--night2);color:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.plan{flex:1 1 200px;background:var(--night2);color:#fff;border:1.5px solid rgba(242,195,91,.35);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .plan .price{font-family:Fraunces,Georgia,serif;font-size:44px;font-weight:800;color:#f2c35b;line-height:1}
 #proSec{background:var(--night);color:var(--cream);border-radius:16px;padding:20px}
 #proSec h2{color:#fff}
 #proSec a{color:#f2c35b}
+#proSec a.btn.gold{color:var(--night)}
 #proSec .ok{color:#b9e6b0;font-weight:800}
 #proSec .err{color:#ffb4a8}
 #proSec .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 #proSec input{background:#fff;color:var(--ink)}
 #proSec .btn.ghost{color:var(--night)}
-footer.site{margin-top:34px;font-size:15px;border-top:1.5px solid var(--line2);padding-top:14px}
+#proSec .btn.ghost:hover{background:#efe6f7;color:var(--night)}
+footer.site{max-width:1080px;margin:0 auto;padding:0 16px 36px;font-size:15px}
+footer.site .foot-in{border-top:1.5px solid var(--border-ui);padding-top:14px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;max-width:min(92vw,560px);font-size:16px;z-index:60;display:none;align-items:center}
 #toast.on{display:flex}
 .madewith{font-size:14px;text-align:center;padding:18px 16px 26px}
@@ -159,6 +170,8 @@ footer.site{margin-top:34px;font-size:15px;border-top:1.5px solid var(--line2);p
   .momrow{grid-template-columns:1fr}
   .extra{grid-template-columns:1fr 1fr}
   .extra .x{justify-self:end}
+  .btn.small{min-height:44px;padding:8px 14px}
+  .chip{min-height:44px;padding:8px 14px}
 }
 @media (max-width:520px){
   h2{font-size:27px}
@@ -166,7 +179,7 @@ footer.site{margin-top:34px;font-size:15px;border-top:1.5px solid var(--line2);p
   .song{gap:6px;padding:8px 10px}
   .song .t{font-size:16px;line-height:1.25}
   .tri{gap:3px}
-  .tri button{min-width:50px;padding:3px 5px;font-size:13px;min-height:40px}
+  .tri button{min-width:50px;padding:3px 5px;font-size:13px;min-height:44px}
   .bar .btn{flex:1 1 100%}
 }
 #printArea{display:none}
@@ -187,29 +200,30 @@ footer.site{margin-top:34px;font-size:15px;border-top:1.5px solid var(--line2);p
 </style>
 </head>
 <body>
-<p id="inApp" hidden class="note warn" style="margin:0;border-radius:0">You're in an app's built-in browser, which may forget what you type. Open this page in Safari or Chrome to keep it.</p>
+<p id="inApp" hidden class="note warn" role="alert" style="margin:0;border-radius:0">You're in an app's built-in browser, which may forget what you type. Open this page in Safari or Chrome to keep it.</p>
 
 <!-- ===================== musician side ===================== -->
 <div id="bandView">
+<a class="skip-link" href="#bandMain">Skip to main content</a>
 <header class="top"><div class="in">
   <div>
     <h1>Setlist <i>Picks</i></h1>
     <p>Your song list, as a menu your couple ticks. Paste your repertoire once. Each couple gets a link, marks <b>must play</b>, <b>if there's time</b> and <b>don't play</b>, picks a song for each moment, and sends it back. It opens as your setlist for the night.</p>
     <ol class="steps"><li><b>1</b>Paste your song list</li><li><b>2</b>Send the couple a link</li><li><b>3</b>Open their reply, print the night</li></ol>
     <div class="row" style="margin-top:16px">
-      <a class="btn" href="#hList" style="background:#f2c35b;color:var(--night)">Paste my song list</a>
-      <button class="btn ghost" id="btnHeroSample" style="color:var(--cream);border-color:rgba(247,239,224,.6)">Try a sample band</button>
+      <a class="btn gold" href="#hList">Paste my song list</a>
+      <button class="btn ghost" id="btnHeroSample">Try a sample band</button>
     </div>
   </div>
   <div class="card" aria-hidden="true">
-    <h3>Ana &amp; Ben · Jun 12</h3>
+    <div class="card-title">Ana &amp; Ben · Jun 12</div>
     <div class="l"><span>First dance</span><b>At Last</b></div>
     <div class="l"><span>September</span><span class="st must">Must play</span></div>
     <div class="l"><span>Valerie</span><span class="st maybe">If there's time</span></div>
     <div class="l"><span>Cha Cha Slide</span><span class="st dont">Don't play</span></div>
   </div>
 </div></header>
-<main>
+<main id="bandMain">
   <section aria-labelledby="hList" style="margin-top:22px">
     <div class="menus" id="menuTabs" hidden></div>
     <h2 id="hList">Your song list</h2>
@@ -227,8 +241,8 @@ Perfect - Ed Sheeran"></textarea>
         <div class="row"><button class="btn ghost small" id="btnSample">Fill in a sample list</button><button class="btn ghost small" id="btnClearList">Clear list</button></div>
       </div>
       <div>
-        <p class="count" id="songCount">No songs yet.</p>
-        <div class="parsed" id="parsed"><p class="empty">Paste your list on the left. You'll see here exactly what your couple will see.</p></div>
+        <p class="count" id="songCount" aria-live="polite">No songs yet.</p>
+        <div class="parsed" id="parsed" tabindex="0" role="region" aria-label="Parsed song list preview"><p class="empty">Paste your list on the left. You'll see here exactly what your couple will see.</p></div>
       </div>
     </div>
   </section>
@@ -251,8 +265,8 @@ Perfect - Ed Sheeran"></textarea>
       <div class="row">
         <div class="f sm"><label for="mustMax">Most must-plays (0 = no limit)</label><input id="mustMax" type="number" min="0" max="200" inputmode="numeric"></div>
         <div class="f sm"><label for="dontMax">Most don't-plays (0 = no limit)</label><input id="dontMax" type="number" min="0" max="200" inputmode="numeric"></div>
-        <div class="f"><label style="display:flex;gap:8px;align-items:center;font-weight:800"><input id="own" type="checkbox" style="width:22px;min-height:22px"> They can ask for songs that aren't on the list</label>
-          <input id="ownNote" type="text" maxlength="200" placeholder="e.g. New songs: $150 each, at least 8 weeks before the wedding"></div>
+        <div class="f"><label style="display:flex;gap:8px;align-items:center;font-weight:800;min-height:44px"><input id="own" type="checkbox" style="width:22px;min-height:22px"> They can ask for songs that aren't on the list</label>
+          <input id="ownNote" type="text" maxlength="200" aria-label="Note about songs not on the list" placeholder="e.g. New songs: $150 each, at least 8 weeks before the wedding"></div>
       </div>
     </div>
   </section>
@@ -296,7 +310,7 @@ Perfect - Ed Sheeran"></textarea>
       </div>
       <div id="proBuy">
         <div class="plans">
-          <div class="plan"><span class="price" id="priceOnce">$5</span><span>a month, first month free. Cancel any time.</span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener noreferrer" style="background:#f2c35b;color:var(--night)">Start the free month</a></div>
+          <div class="plan"><span class="price" id="priceOnce">$5</span><span>a month, first month free. Cancel any time.</span><a class="btn gold" id="buyLink" href="#" target="_blank" rel="noopener noreferrer">Start the free month</a></div>
           <div class="plan" hidden><span class="price" id="priceYear">$5</span><span>a year, cancel any time</span><a class="btn ghost" id="buyYear" href="#" target="_blank" rel="noopener noreferrer" style="background:var(--cream)">Get Pro for $12/yr</a></div>
         </div>
         <p>Secure checkout by Whop, a payment company. Card, Apple Pay or PayPal, with a receipt.</p>
@@ -311,27 +325,26 @@ Perfect - Ed Sheeran"></textarea>
     <h2 id="hShare" style="font-size:26px">Know a band that still emails PDFs back and forth?</h2>
     <div class="row"><button class="btn ghost" id="btnShare">Copy a link to send them</button></div>
   </section>
-
-  <footer class="site">
-    <p><b>Nothing is uploaded.</b> Your song list and each couple's picks travel inside the links themselves and are kept in this browser. iPhone Safari can clear saved pages after 7 days without a visit, so download a backup now and then.</p>
-    <p>Setlist Picks is made by Sam's Bench · <a href="https://samsbench.com/">All tools at samsbench.com</a></p>
-    <p class="sb-contact" style="margin:10px 0 0;font-size:14px">Questions or refunds: <a href="mailto:sam@samsbench.com">sam@samsbench.com</a> · <a href="https://samsbench.com/privacy/">Privacy</a> · <a href="https://samsbench.com/terms/">Terms</a> · <a href="https://samsbench.com/refund/">Refunds (30 days)</a></p>
-  </footer>
 </main>
+<footer class="site"><div class="foot-in">
+  <p><b>Nothing is uploaded.</b> Your song list and each couple's picks travel inside the links themselves and are kept in this browser. iPhone Safari can clear saved pages after 7 days without a visit, so download a backup now and then.</p>
+  <p>Setlist Picks is made by Sam's Bench · <a href="https://samsbench.com/">All tools at samsbench.com</a></p>
+  <p class="sb-contact" style="margin:10px 0 0;font-size:14px">Questions or refunds: <a href="mailto:sam@samsbench.com">sam@samsbench.com</a> · <a href="https://samsbench.com/privacy/">Privacy</a> · <a href="https://samsbench.com/terms/">Terms</a> · <a href="https://samsbench.com/refund/">Refunds (30 days)</a></p>
+</div></footer>
 </div>
 
 <!-- ===================== couple side ===================== -->
 <div id="coupleView" hidden>
-  <p id="previewNote" class="note" hidden style="margin:0;border-radius:0;text-align:center">This is what your couple sees. Picks you make here are only a test. <a href="./" id="backFromPreview">Back to your list</a></p>
-  <header class="hero"><div class="in">
+  <p id="previewNote" class="note" role="region" aria-label="Preview notice" hidden style="margin:0;border-radius:0;text-align:center">This is what your couple sees. Picks you make here are only a test. <a href="./" id="backFromPreview">Back to your list</a></p>
+  <header class="hero"><a class="skip-link" href="#coupleMain">Skip to main content</a><div class="in">
     <h1 id="cAct"></h1>
     <p id="cIntro"></p>
   </div></header>
-  <div class="bar"><div class="in">
-    <div class="cts" id="cCounts"></div>
+  <div class="bar" role="region" aria-label="Selection summary"><div class="in">
+    <div class="cts" id="cCounts" aria-live="polite"></div>
     <button class="btn" id="btnGoSend">Send to the band</button>
   </div></div>
-  <main>
+  <main id="coupleMain">
     <section style="margin-top:20px" aria-labelledby="hYou">
       <h2 id="hYou">You two</h2>
       <div class="panel"><div class="row">
@@ -362,14 +375,14 @@ Perfect - Ed Sheeran"></textarea>
     </section>
     <section aria-labelledby="hNotes">
       <h2 id="hNotes">Anything else they should know</h2>
-      <textarea id="cNotes" maxlength="1500" placeholder="Grandma requests a Motown set. No line dances, please. Our families are…"></textarea>
+      <textarea id="cNotes" aria-labelledby="hNotes" maxlength="1500" placeholder="Grandma requests a Motown set. No line dances, please. Our families are…"></textarea>
     </section>
     <section aria-labelledby="hSendC" id="sendSec">
       <h2 id="hSendC">Send your picks</h2>
       <div class="panel">
         <p id="sendLead">Your picks are saved on this phone. When you're ready, send them; you can change them and send again any time.</p>
         <div class="sendbox"><button class="btn" id="btnMakeReply">Make the link for the band</button><button class="btn ghost" id="btnPrintPicks">Print my picks</button></div>
-        <p id="replyStale" class="note warn" hidden style="margin-top:10px">You updated your picks — press <b>Make the link for the band</b> again so your link includes the latest changes.</p>
+        <p id="replyStale" class="note warn" role="status" aria-live="polite" hidden style="margin-top:10px">You updated your picks — press <b>Make the link for the band</b> again so your link includes the latest changes.</p>
         <div id="replyOut" hidden style="margin-top:12px">
           <div class="sendbox"><a class="btn" id="btnMailReply" href="#">Email it to the band</a><button class="btn ghost" id="btnCopyReply">Copy the link</button><button class="btn ghost" id="btnShareReply" hidden>Share…</button></div>
           <p style="margin-top:10px">The link holds your picks. Changed your mind later? Come back to this page, change the ticks and send again.</p>
@@ -377,17 +390,17 @@ Perfect - Ed Sheeran"></textarea>
       </div>
     </section>
   </main>
-  <p class="madewith">Picks are kept on this phone and travel inside the link; nothing is uploaded. · Made with <a href="https://samsbench.com/setlist-picks/?via=cpl" id="madeLink">Setlist Picks</a>, free for musicians</p>
+  <footer class="madewith">Picks are kept on this phone and travel inside the link; nothing is uploaded. · Made with <a href="https://samsbench.com/setlist-picks/?via=cpl" id="madeLink">Setlist Picks</a>, free for musicians</footer>
 </div>
 
 <!-- ===================== the reply, as the night's setlist ===================== -->
 <div id="sheetView" hidden>
-  <header class="hero"><div class="in">
+  <header class="hero"><a class="skip-link" href="#sheetMain">Skip to main content</a><div class="in">
     <p id="sAct"></p>
     <h1 id="sNames"></h1>
     <p id="sWhen"></p>
   </div></header>
-  <main>
+  <main id="sheetMain">
     <div id="sNotice" style="margin-top:16px"></div>
     <div class="sendbox" style="margin:16px 0">
       <button class="btn" id="btnPrintSheet">Print the setlist</button>
@@ -824,7 +837,7 @@ function renderParsed(){
   var m = M(), n = m.songs.length, secs = SP.sections(m.songs).filter(Boolean).length;
   $('songCount').textContent = n ? n + ' song' + (n === 1 ? '' : 's') + (secs ? ' in ' + secs + ' section' + (secs === 1 ? '' : 's') : '') + (PARSE_INFO.skipped ? ' · ' + PARSE_INFO.skipped + ' repeated or header line' + (PARSE_INFO.skipped === 1 ? '' : 's') + ' left out' : '') + (PARSE_INFO.capped ? ' · stopped at ' + SP.MAX_SONGS : '') : 'No songs yet.';
   if(!n){ $('parsed').innerHTML = '<p class="empty">Paste your list on the left. You\'ll see here exactly what your couple will see.</p>'; return; }
-  var html = '<table><thead><tr><th>Song</th><th>Artist</th></tr></thead><tbody>', sec = null;
+  var html = '<table><thead><tr><th scope="col">Song</th><th scope="col">Artist</th></tr></thead><tbody>', sec = null;
   m.songs.forEach(function(s){ var g = s.g || ''; if(g !== sec){ sec = g; if(g) html += '<tr class="sec"><td colspan="2">' + esc(g) + '</td></tr>'; } html += '<tr><td>' + esc(s.t) + (s.u ? ' <a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">listen</a>' : '') + '</td><td>' + esc(s.a || '') + '</td></tr>'; });
   $('parsed').innerHTML = html + '</tbody></table>';
 }
@@ -1085,12 +1098,12 @@ var R = null;
 function sheetHtml(r){
   var li = function(a){ return a.length ? '<ol>' + a.map(function(x){ return '<li>' + songLabel(x) + '</li>'; }).join('') + '</ol>' : '<p>None.</p>'; };
   var h = '';
-  if(r.mom.length) h += '<div class="panel" style="grid-column:1/-1"><h3>Moments</h3><table class="momt" style="width:100%;border-collapse:collapse">' + r.mom.map(function(x){ return '<tr><td>' + esc(x[0]) + '</td><td>' + (x[1] ? songLabel([x[1], x[2]]) + (x[3] ? '' : ' <span class="st dont" style="background:#fbe7b8;color:var(--must)">not on your list</span>') : '<i>Left to you</i>') + '</td></tr>'; }).join('') + '</table></div>';
-  h += '<div class="panel"><h3>Must play <span class="st must">' + r.must.length + '</span></h3>' + li(r.must) + '</div>';
-  h += '<div class="panel dontp"><h3>Do not play <span class="st dont">' + r.dont.length + '</span></h3>' + li(r.dont) + '</div>';
-  h += '<div class="panel"><h3>If there\'s time <span class="st maybe">' + r.maybe.length + '</span></h3>' + li(r.maybe) + '</div>';
-  if(r.extra.length) h += '<div class="panel"><h3>Not on your list</h3><ul>' + r.extra.map(function(x){ return '<li>' + (x[3] === 'dont' ? '<span class="st dont">Don\'t</span> ' : '<span class="st must">Play</span> ') + songLabel([x[0], x[1]]) + (x[2] ? ' (' + esc(x[2]) + ')' : '') + '</li>'; }).join('') + '</ul></div>';
-  if(r.notes) h += '<div class="panel" style="grid-column:1/-1"><h3>Their notes</h3><p style="white-space:pre-line">' + esc(r.notes) + '</p></div>';
+  if(r.mom.length) h += '<div class="panel" style="grid-column:1/-1"><h2>Moments</h2><table class="momt" style="width:100%;border-collapse:collapse"><caption class="sr-only">Moments and selected songs</caption>' + r.mom.map(function(x){ return '<tr><th scope="row">' + esc(x[0]) + '</th><td>' + (x[1] ? songLabel([x[1], x[2]]) + (x[3] ? '' : ' <span class="st must">not on your list</span>') : '<i>Left to you</i>') + '</td></tr>'; }).join('') + '</table></div>';
+  h += '<div class="panel"><h2>Must play <span class="st must">' + r.must.length + '</span></h2>' + li(r.must) + '</div>';
+  h += '<div class="panel dontp"><h2>Do not play <span class="st dont">' + r.dont.length + '</span></h2>' + li(r.dont) + '</div>';
+  h += '<div class="panel"><h2>If there\'s time <span class="st maybe">' + r.maybe.length + '</span></h2>' + li(r.maybe) + '</div>';
+  if(r.extra.length) h += '<div class="panel"><h2>Not on your list</h2><ul>' + r.extra.map(function(x){ return '<li>' + (x[3] === 'dont' ? '<span class="st dont">Don\'t</span> ' : '<span class="st must">Play</span> ') + songLabel([x[0], x[1]]) + (x[2] ? ' (' + esc(x[2]) + ')' : '') + '</li>'; }).join('') + '</ul></div>';
+  if(r.notes) h += '<div class="panel" style="grid-column:1/-1"><h2>Their notes</h2><p style="white-space:pre-line">' + esc(r.notes) + '</p></div>';
   return h;
 }
 function changesHtml(d){
@@ -1131,8 +1144,8 @@ function openReply(r, fromLink){
     if(prior && res === 'updated'){
       var d = SP.diff(prior, r);
       if(d.length){
-        if(isPro()){ chg = '<div class="panel" style="margin-bottom:16px"><h3>What changed since their last send</h3>' + changesHtml(d) + '</div>'; trackOnce('diff-shown'); }
-        else chg = '<div class="panel" style="margin-bottom:16px"><h3>They changed ' + d.length + ' thing' + (d.length === 1 ? '' : 's') + ' since their last send</h3><p>Pro lists exactly which songs they added, dropped or moved. <a href="./#proSec">See Pro</a></p></div>';
+        if(isPro()){ chg = '<div class="panel" style="margin-bottom:16px"><h2>What changed since their last send</h2>' + changesHtml(d) + '</div>'; trackOnce('diff-shown'); }
+        else chg = '<div class="panel" style="margin-bottom:16px"><h2>They changed ' + d.length + ' thing' + (d.length === 1 ? '' : 's') + ' since their last send</h2><p>Pro lists exactly which songs they added, dropped or moved. <a href="./#proSec">See Pro</a></p></div>';
       } else notice = '<p class="note">Same picks as their last send.</p>';
     }
     var cur = S.menus.filter(function(m){ return m.id === r.mid; })[0];
