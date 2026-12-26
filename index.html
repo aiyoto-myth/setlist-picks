@@ -168,8 +168,8 @@ footer.site .foot-in{border-top:1.5px solid var(--border-ui);padding-top:14px}
   .top h1{font-size:46px}
   .card{transform:none;max-width:420px}
   .momrow{grid-template-columns:1fr}
-  .extra{grid-template-columns:1fr 1fr}
-  .extra .x{justify-self:end}
+  .extra{grid-template-columns:1fr 1fr;padding:10px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;margin-bottom:10px}
+  .extra .x{grid-column:1 / -1;justify-self:end}
   .btn.small{min-height:44px;padding:8px 14px}
   .chip{min-height:44px;padding:8px 14px}
 }
@@ -550,9 +550,10 @@ var SP = (function(){
     var by = {}; menu.songs.forEach(function(s){ by[songKey(s)] = s; });
     var L = {must:[], maybe:[], dont:[]};
     menu.songs.forEach(function(s){ var st = p.st[songKey(s)]; if(st) L[st].push(s.a ? [s.t, s.a] : [s.t]); });
-    var mom = menu.moments.map(function(name){ var x = p.mom[name]; if(!x) return [name]; if(x.k && by[x.k]) return [name, by[x.k].t, by[x.k].a || '', 1]; return [name, x.t, x.a || '', 0]; });
+    var mom = menu.moments.map(function(name){ var x = p.mom[name]; if(!x) return [name]; if(x.k && by[x.k]) return [name, by[x.k].t, by[x.k].a || '', 1]; var t = String(x.t || '').trim(); return t ? [name, t, x.a || '', 0] : [name]; });
+    var ex = p.extra.filter(function(e){ return e && String(e.t || '').trim(); }).map(function(e){ return [String(e.t).trim(), e.a || '', e.n || '', e.w]; });
     return {v:1, rid:p.rid, mid:menu.id, sig:menuSig(menu), act:menu.act, kind:menu.kind, names:p.names, date:p.date, venue:p.venue,
-      must:L.must, maybe:L.maybe, dont:L.dont, mom:mom, extra:p.extra.map(function(e){ return [e.t, e.a || '', e.n || '', e.w]; }), notes:p.notes, at:Date.now(), src:menu.src || ''};
+      must:L.must, maybe:L.maybe, dont:L.dont, mom:mom, extra:ex, notes:p.notes, at:Date.now(), src:menu.src || ''};
   }
   function cleanReply(r){
     if(!r || typeof r !== 'object' || r.v !== 1) return null;
@@ -1076,7 +1077,9 @@ var REPLY_URL = '';
 function makeReply(){
   if(!CP.names){ say('Add your names first, so ' + (CM.act || 'the band') + ' knows whose picks these are.'); $('cNames').focus(); return; }
   var c = SP.counts(CP);
-  if(!c.must && !c.maybe && !c.dont && !Object.keys(CP.mom).length && !CP.extra.length && !CP.notes){ say('Tick a few songs first.'); return; }
+  var hasMom = Object.keys(CP.mom).some(function(k){ var x = CP.mom[k]; return x && (x.k || String(x.t || '').trim()); });
+  var hasExtra = CP.extra.some(function(e){ return e && String(e.t || '').trim(); });
+  if(!c.must && !c.maybe && !c.dont && !hasMom && !hasExtra && !String(CP.notes || '').trim()){ say('Tick a few songs first.'); return; }
   replyLink().then(function(L){
     REPLY_URL = L; CP.sent = Date.now(); savePicks(true);
     var mine = lsGet('sp.mine', []); if(!Array.isArray(mine)) mine = []; if(mine.indexOf(CP.rid) < 0){ mine.push(CP.rid); lsSet('sp.mine', mine.slice(-50)); }
